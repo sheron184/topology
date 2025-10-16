@@ -3,9 +3,9 @@ import { useStore } from "reactflow";
 import '@reactflow/node-resizer/dist/style.css';
 import { DataGrid } from '@mui/x-data-grid';
 import Paper from '@mui/material/Paper';
-import { axiosExpress } from "../api.js";
+import { axiosExpress } from "../utils/api.js";
 import States from "../utils/States.js";
-import '../nodes.css';
+import '../../assets/nodes.css';
 
 export default function MetricTable({ data, selected }) {
   const [rows, setRows] = useState([]);
@@ -13,6 +13,7 @@ export default function MetricTable({ data, selected }) {
   const node = useStore((s) => s.nodeInternals.get(data.id));
   const [width, setWidth] = useState(node.width);
   const [height, setHeight] = useState(node.height);
+  const [fontSize, setFontSize] = useState(5);
 
   async function initData() {
     const metrics = await axiosExpress.post('/metrics/metric_table', data.general);
@@ -32,24 +33,43 @@ export default function MetricTable({ data, selected }) {
         }
       }));
     }
-
+    handleResize({ width: node.width, height: node.height });
     setLoading(false);
   }
+
+  const handleResize = (params) => {
+    setWidth(params.width);
+    setHeight(params.height);
+    const newFontSize = Math.max(2, Math.floor(params.height / 50));
+    if (width / height < 1.5) {
+      setFontSize(5 + newFontSize);
+    }
+    else if (width / height > 1.5 && width / height < 2.5) {
+      setFontSize(5 + newFontSize - 1);
+    }
+    else if (width / height > 2.5 && width / height < 3.5) {
+      setFontSize(5 + newFontSize - 2);
+    }
+    else if (width / height > 3.5) {
+      setFontSize(5 + newFontSize - 3);
+    }
+  };
 
   const columns = [
     {
       field: 'metric_name',
       headerName: 'Metric Name',
-      width: 150,
-      renderCell: renderMetricNameCell
+      renderCell: renderMetricNameCell,
+      width: 100,
+      flex: 1,
     },
     {
       field: 'current_value',
       headerName: 'Current Value',
-      width: 130,
-      renderCell: renderMetricValueCell
+      renderCell: renderMetricValueCell,
+      width: 60,
     }
-  ]
+  ];
 
   useEffect(() => {
     initData();
@@ -85,19 +105,17 @@ export default function MetricTable({ data, selected }) {
     <Paper sx={{
       height,
       width,
-      minHeight: 170,
-      minWidth: 300
     }}>
       <DataGrid
         rows={rows}
         loading={loading}
         columns={columns}
-        rowHeight={25}
+        rowHeight={15}
         getRowClassName={(params) => States.metric[params.row.state].row_class_name}
         sx={{
           '& .custom-header': {
             height: '12px !important',
-            fontSize: '6px',
+            fontSize: '12px',
             fontWeight: 'bold',
           },
           '& .MuiDataGrid-columnHeaders': {
@@ -114,6 +132,9 @@ export default function MetricTable({ data, selected }) {
             cursor: 'pointer',
             width: '15px',
             height: '15px'
+          },
+          '& .MuiDataGrid-cell': {
+            fontSize: () => `${fontSize}px`,
           }
         }}
         initialState={{
@@ -123,6 +144,12 @@ export default function MetricTable({ data, selected }) {
             },
           },
         }}
+        checkboxSelection={false}
+        disableColumnSelector
+        disableColumnFilter
+        disableDensitySelector
+        disableColumnMenu
+        getRowId={(row) => row.metric_id}
         columnHeaderHeight={25}
         pageSizeOptions={[50]}
         hideFooter={true}

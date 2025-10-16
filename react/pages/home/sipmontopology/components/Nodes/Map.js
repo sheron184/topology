@@ -1,10 +1,10 @@
 import React, { useEffect, useState, useRef } from "react";
 import { Handle, useStore, NodeToolbar } from "reactflow";
 import '@reactflow/node-resizer/dist/style.css';
-import '../nodes.css';
+import '../../assets/nodes.css';
 import Typography from '@mui/material/Typography';
 import States from "../utils/States.js";
-import { getIconName } from "./utills/index";
+import { getIconName } from "./utils/index";
 import utilFunc from "../utils/func.js";
 import { Paper } from "@mui/material";
 import InsertPhotoIcon from '@mui/icons-material/InsertPhoto';
@@ -115,24 +115,24 @@ const Map = ({ data, selected }) => {
                 }
                 <div style={{
                     position: 'absolute',
-                    bottom: '-22px',
-                    minWidth: '90px',
+                    bottom: '-8px',
                     opacity: invalidObject ? 0.3 : 1,
                 }}>
                     {hoverd && !data.labelData.enabled ?
                         <Typography
                             variant="body1"
                             sx={{
-                                textAlign: 'center',
-                                lineHeight: '1.0',
-                                fontSize: '6px',
-                                color: '#fff',
+                                textAlign: "center",
+                                lineHeight: "1.0",
+                                fontSize: "8px",
+                                color: "#fff",
                                 background: stateColor,
-                                width: 'fit-content',
-                                marginLeft: 'auto',
-                                marginRight: 'auto',
-                                padding: '2px 3px',
-                                borderRadius: '3px',
+                                width: "fit-content",
+                                fontWeight: "bold",
+                                marginLeft: "auto",
+                                marginRight: "auto",
+                                padding: "2px 3px",
+                                borderRadius: "2px",
                             }}>
                             {data.general.map_name ?? node.type}
                         </Typography>
@@ -140,18 +140,14 @@ const Map = ({ data, selected }) => {
                         <>
                             {data.labelData.enabled ?
                                 <Typography
-                                    variant="body1"
+                                    variant="body2"
                                     sx={{
                                         textAlign: 'center',
-                                        lineHeight: '1.0',
-                                        fontSize: '6px',
-                                        color: '#fff',
                                         background: stateColor,
-                                        width: 'fit-content',
-                                        marginLeft: 'auto',
-                                        marginRight: 'auto',
-                                        padding: '2px 3px',
-                                        borderRadius: '3px',
+                                        width: "fit-content",
+                                        borderRadius: '2px',
+                                        fontSize: '0.4rem',
+                                        padding: '0px 3px',
                                     }}>
                                     {data.labelData.custom ? data.labelData.value : (data.general.map_name ?? node.type)}
                                 </Typography>

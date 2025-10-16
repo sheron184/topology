@@ -7,6 +7,7 @@ const path = require("path");
 const readFileAsync = util.promisify(fs.readFile);
 const readDirAsync = util.promisify(fs.readdir);
 const accessAsync = util.promisify(fs.access);
+const CacheService = require("../services/cache-service.js")
 
 const _ = require("lodash");
 const logger = require("../logger");
@@ -43,6 +44,7 @@ function getSessionId(req) {
 }
 
 const mapsFolderPath = path.join(__dirname, "../maps");
+const templatesPath = path.join(__dirname, "../templates");
 
 if (!fs.existsSync(mapsFolderPath)) {
   fs.mkdirSync(mapsFolderPath);
@@ -113,15 +115,16 @@ router.get("/fetch/:filename", async (req, res) => {
 
   try {
     // Read the JSON file
-    const data = fs.readFileSync(filePath);
-    const jsonData = JSON.parse(data);
+    // const data = fs.readFileSync(filePath);
+    // const jsonData = JSON.parse(data);
+    const jsonData = CacheService.getTopology(filename);
     let payload = _.cloneDeep(jsonData);
 
     if (!jsonData.map.processed_data) {
       jsonData.map.processed_data = await processData(jsonData.map.nodes, jsonData.map.edges);
       processedDataUpdated = true;
     }
-	//console.log(jsonData.map.processed_data)
+
     // Process items
     const processObjects = await apiFunctions.processItems(
       jsonData.map.nodes,
@@ -140,7 +143,7 @@ router.get("/fetch/:filename", async (req, res) => {
 
     delete payload.map.nodes;
     delete payload.map.edges;
-    console.log('processobjs');
+
     // Fetch process from the API
     payload.map.nodes = processObjects.nodes;
     payload.map.edges = processObjects.edges;
@@ -320,53 +323,46 @@ router.post("/save/:filename", async (req, res) => {
 
 // Fetch maps by ACL rights
 router.get("/acl/all", async (req, res) => {
+  console.log("Fetching ACL maps");
   const states = req.query.states;
   const batch = parseInt(req.query.batch) ?? 0;
 
-  let aclMaps = await acl.post("/", {
-    action: "getAclMaps",
-    session_id: getSessionId(req),
-  });
-  // Filter maps for KM
-  const kMaps = aclMaps.data.filter((map) => {
-    const split = map.map_name.split("-")[0];
-    return split === "KM";
-  });
-  // Batch process maps
-  const batchMaps = getBatch(kMaps, batch);
-  const payload = await fetchMaps(
-    batchMaps.map((m) => `${m.map_name}.json`),
-    states,
-  );
-  res.json(
-    payload.map((map) => {
-      const aclData = kMaps.filter((acl) => acl.map_name === map.title)[0];
-      if (aclData) {
-        return {
-          ...map,
-          acl_data: aclData,
-        };
-      }
-    }),
-  );
-});
-
-// This route query all the maps from db
-router.get("/acl/all_db", async (req, res) => {
-  const { filter } = req.query;
   const aclMaps = await acl.post("/", {
     action: "getAclMaps",
     session_id: getSessionId(req),
   });
-  let data = aclMaps.data;
-  if (filter) {
-    data = aclMaps.data.filter((map) => {
-      const split = map.map_name.split("-")[0];
-      return split === filter;
-    });
-  }
-  res.json(data);
+
+  const batchMaps = getBatch(aclMaps.data, batch);
+  const payload = await fetchMaps(
+    batchMaps.map((m) => `${m.map_name}.json`),
+    states
+  );
+  res.json(
+    {
+      data: payload.map((map) => {
+        const aclData = aclMaps.data.filter(
+          (acl) => acl.map_name === map.title
+        )[0];
+        if (aclData) {
+          return {
+            ...map,
+            acl_data: aclData,
+          };
+        }
+      }),
+      batch: batchMaps.length,
+    }
+  );
 });
+
+router.get("/acl/all_db", async (req, res) => {
+  const aclMaps = await acl.post("/", {
+    action: "getAclMaps",
+    session_id: getSessionId(req),
+  });
+  res.json(aclMaps.data);
+});
+
 // Fetch all maps from maps folder
 router.get("/get/all", async (req, res) => {
   try {
@@ -412,7 +408,28 @@ router.post("/create/new", async (req, res) => {
       session_id: getSessionId(req),
       title: mapName,
     },
+  }).then((res) => {
+    console.log(res)
+  }).catch((err) => {
+    console.error(err);
   });
+
+
+  // Checking automate template
+  if (data.map.template_id && data.map.template_params) {
+    //generate nodes and edges
+    const filePath = path.join(templatesPath, `${data.map.template_id}.js`);
+    const module = require(filePath);
+    const classInstance = new module();
+    // Generate nodes and edges based on template parameters
+    const { nodes, edges } = await classInstance.generateNodes(data.map.template_params);
+    // Process nodes and edges for performance-up
+    const processedData = await processData(nodes, edges);
+    // Save map to file
+    data.map.nodes = nodes;
+    data.map.edges = edges;
+    data.map.processed_data = processedData;
+  }
 
   fs.writeFile(
     mapsFolderPath + `/${mapName}.json`,
@@ -433,6 +450,8 @@ router.post("/create/new", async (req, res) => {
 
   res.json({
     status: 200,
+    msg: "OK",
+    map: data.map
   });
 });
 
@@ -591,11 +610,8 @@ router.get("/get/state/:map", async (req, res) => {
       return;
     });
   const json = JSON.parse(mapData);
-  let processedData = json.map.processed_data;
-  if(!processedData){
-    processedData = await processData(json.map.nodes,json.map.edges);
-  }
-  const state = await apiFunctions.getMapStateSoft(processedData, json.map.ignore_state);
+
+  const state = await apiFunctions.getMapStateSoft(json.map.processed_data, json.map.ignore_state);
   res.json(state);
 });
 
@@ -874,17 +890,21 @@ async function fetchMaps(files, states) {
   const result = await Promise.all(
     files.map(async (file) => {
       try {
-        await accessAsync(`./maps/${file}`, fs.constants.F_OK);
+        // await accessAsync(`./maps/${file}`, fs.constants.F_OK);
+        if (!fs.existsSync(`./maps/${file}`)) {
+          return null;
+        }
 
-        let data = await readFileAsync(`./maps/${file}`, "utf8");
+        // let data = await readFileAsync(`./maps/${file}`, "utf8");
+        let json = CacheService.getTopology(file);
 
         // Return null if the file is empty
-        if (data === "") {
+        if (json === "") {
           return null;
         }
 
         // Parse to json
-        const json = JSON.parse(data);
+        // const json = JSON.parse(data);
         // Fail safes for reading a file
         // Will not include any json without the correct structure
         // Will not read any other file types
@@ -901,6 +921,11 @@ async function fetchMaps(files, states) {
 
             if (json.map.processed_data) {
               state = await apiFunctions.getMapStateSoft(json.map.processed_data, json.map.ignore_state);
+            } else {
+              const processedData = await processData(json.map.nodes, json.map.edges);
+              state = await apiFunctions.getMapStateSoft(processedData, json.map.ignore_state);
+              json.map.processed_data = processedData;
+              fs.writeFileSync(`./maps/${file}`, JSON.stringify(json, null, 2));
             }
             return {
               ...json.map,

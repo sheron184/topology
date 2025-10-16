@@ -6,7 +6,7 @@ import {
 } from "reactflow";
 import { getEdgeParams } from "./utils.js";
 import utilFunc from "../utils/func.js";
-import States from "../States.js";
+import States from "../utils/States.js";
 
 function TwoWayEdge({ id, source, target, markerEnd, style, data }) {
   const sourceNode = useStore(
@@ -144,15 +144,15 @@ function TwoWayEdge({ id, source, target, markerEnd, style, data }) {
       updatedCords = [
         [
           calculateCords[0][0] +
-            parseInt(edg.data.appearance.interfaceLabelPos.inx),
+          parseInt(edg.data.appearance.interfaceLabelPos.inx),
           calculateCords[0][1] +
-            parseInt(edg.data.appearance.interfaceLabelPos.iny),
+          parseInt(edg.data.appearance.interfaceLabelPos.iny),
         ],
         [
           calculateCords[1][0] +
-            parseInt(edg.data.appearance.interfaceLabelPos.outx),
+          parseInt(edg.data.appearance.interfaceLabelPos.outx),
           calculateCords[1][1] +
-            parseInt(edg.data.appearance.interfaceLabelPos.outy),
+          parseInt(edg.data.appearance.interfaceLabelPos.outy),
         ],
       ];
     }
@@ -271,12 +271,11 @@ function TwoWayEdge({ id, source, target, markerEnd, style, data }) {
             label={
               displayOnlyTrafficPercentage
                 ? `${trafficData.trafficInPercentage}%`
-                : `${trafficData.trafficIn} ${
-                    trafficData.trafficInPercentage &&
-                    edg.data.appearance.displayInOutTrafficPrecentage
-                      ? "| " + trafficData.trafficInPercentage + "%"
-                      : ""
-                  }`
+                : `${trafficData.trafficIn} ${trafficData.trafficInPercentage &&
+                  edg.data.appearance.displayInOutTrafficPrecentage
+                  ? "| " + trafficData.trafficInPercentage + "%"
+                  : ""
+                }`
             }
             labelStyle={{
               fill: "black",
@@ -294,12 +293,11 @@ function TwoWayEdge({ id, source, target, markerEnd, style, data }) {
             label={
               displayOnlyTrafficPercentage
                 ? `${trafficData.trafficOutPercentage}%`
-                : `${trafficData.trafficOut} ${
-                    trafficData.trafficOutPercentage &&
-                    edg.data.appearance.displayInOutTrafficPrecentage
-                      ? "| " + trafficData.trafficOutPercentage + "%"
-                      : ""
-                  }`
+                : `${trafficData.trafficOut} ${trafficData.trafficOutPercentage &&
+                  edg.data.appearance.displayInOutTrafficPrecentage
+                  ? "| " + trafficData.trafficOutPercentage + "%"
+                  : ""
+                }`
             }
             labelStyle={{
               fill: "black",

@@ -3,7 +3,7 @@ import { Handle, useStore } from "reactflow";
 import "@reactflow/node-resizer/dist/style.css";
 import Typography from "@mui/material/Typography";
 import WrapperComponent from "../WrapperComponent";
-import "../nodes.css";
+import "../../assets/nodes.css";
 import InsertPhotoIcon from "@mui/icons-material/InsertPhoto";
 import Mdefault from "../../../../../public/assets/images/nodes/mdefault.png";
 import utilFunc from "../utils/func";
@@ -73,23 +73,21 @@ const ImageNode = ({ data, selected }) => {
           }}
         >
           {data.labelData.enabled ? (
-            <Typography
-              variant="body1"
-              sx={{
-                textAlign: "center",
-                lineHeight: "1.0",
-                fontSize: "6px",
-                color: "#fff",
-                backgroundColor: "#111",
-                width: "fit-content",
-                marginLeft: "auto",
-                marginRight: "auto",
-                padding: "2px 3px",
-                borderRadius: "3px",
-              }}
-            >
-              {data.labelData.custom ? customLabel : (data.general.label || 'Label')}
-            </Typography>
+            <NodeToolbar
+              isVisible={true}
+              offset={5}
+              position={"bottom"}>
+              <Typography
+                variant="body2"
+                sx={{
+                  textAlign: 'center',
+                  background: labelStateColor,
+                  borderRadius: '3px',
+                  fontSize: '0.55rem'
+                }}>
+                {data.labelData.custom ? customLabel : (data.general.label || 'Label')}
+              </Typography>
+            </NodeToolbar>
           ) : null}
         </div>
       </div>

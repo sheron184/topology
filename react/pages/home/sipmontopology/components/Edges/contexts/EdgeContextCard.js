@@ -5,7 +5,7 @@ import IconButton from '@mui/material/IconButton';
 import CloseIcon from '@mui/icons-material/Close';
 import RefreshIcon from '@mui/icons-material/Refresh';
 import Paper from '@mui/material/Paper';
-import styled from "@emotion/styled"; 
+import styled from "@emotion/styled";
 import Typography from '@mui/material/Typography';
 import Tooltip from '@mui/material/Tooltip';
 import MenuIcon from '@mui/icons-material/Menu';
@@ -41,6 +41,7 @@ const EdgeContextCard = ({
     anchorReference,
     anchorPosition,
     edge,
+    container,
     handleEdit,
     unlockEdge
 }) => {
@@ -69,7 +70,12 @@ const EdgeContextCard = ({
                     onClose={onClose}
                     anchorReference={anchorReference}
                     anchorPosition={anchorPosition}
+                    container={container}
                     onMouseLeave={onClose}
+                    PopperProps={{
+                        disablePortal: true,
+                        container: anchorEl, // same as fullscreen container
+                    }}
                     sx={{
                         position: 'absolute',
                         background: 'transparent',

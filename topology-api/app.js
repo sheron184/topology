@@ -4,13 +4,15 @@ const app = express();
 const path = require("path");
 const bodyParse = require("body-parser");
 const fs = require("fs");
-const cron = require("node-cron");
 const { exec } = require("child_process");
 const util = require("util");
 const readFileAsync = util.promisify(fs.readFile);
 const winston = require('winston');
 const expressWinston = require('express-winston');
 const logger = require('./logger'); // Import the logger
+const chokidar = require("chokidar");
+const mapsPath = path.join(__dirname, "maps");
+const onStartUp = require("./services/on-startup.js");
 
 require("dotenv").config();
 
@@ -23,11 +25,17 @@ const corsOptions = {
   },
 };
 
+// --------------------
+// FIXED CHOKIDAR WATCH
+// --------------------
+
 app.use(bodyParse.json({ limit: "35mb" }));
 app.use(express.json());
 app.use(cors(corsOptions));
 
-// Get session_id from cookie header
+// ---------------------
+// SESSION COOKIE CHECK
+// ---------------------
 function getSessionId(req) {
   const cookies = req.headers.cookie;
   if (!cookies) return null;
@@ -45,10 +53,9 @@ function getSessionId(req) {
   return session_id;
 }
 
-// Handle CORS and req header must have cookie PHPSESSIONID
+// Middleware: check PHPSESSID
 app.use(function (req, res, next) {
   const session_id = getSessionId(req);
-
   if (session_id === null) {
     res.status(401).send("AUTH_ERROR");
   } else {
@@ -56,7 +63,14 @@ app.use(function (req, res, next) {
   }
 });
 
-// Routers
+// --------------------
+// RUN ON STARTUP
+// --------------------
+onStartUp.startBrokerDataCron();
+
+// -------------------
+// ROUTES
+// -------------------
 const { mapRouter } = require(`./routes/maps`);
 const utilsRouter = require(`./routes/utils`);
 const { aclRouter } = require(`./routes/acl`);
@@ -69,28 +83,31 @@ const geoMapRouter = require(`./routes/broker/${SIPMON_VERSION}/geomaps`);
 const performanceRouter = require(`./routes/broker/${SIPMON_VERSION}/performance`);
 const templateRouter = require(`./routes/templates`);
 
-app.use("/maps", mapRouter);
-app.use("/acl", aclRouter);
-app.use("/", utilsRouter);
-app.use("/hosts", hostsRouter);
-app.use("/services", servicesRouter);
-app.use("/host_groups", hostGroupRouter);
-app.use("/service_groups", serviceGroupRouter);
-app.use("/metrics", metricsRouter);
-app.use("/geomaps", geoMapRouter);
-app.use("/performance", performanceRouter);
-app.use("/templates", templateRouter);
+app.use("/topologyapi/maps", mapRouter);
+app.use("/topologyapi/acl", aclRouter);
+app.use("/topologyapi/", utilsRouter);
+app.use("/topologyapi/hosts", hostsRouter);
+app.use("/topologyapi/services", servicesRouter);
+app.use("/topologyapi/host_groups", hostGroupRouter);
+app.use("/topologyapi/service_groups", serviceGroupRouter);
+app.use("/topologyapi/metrics", metricsRouter);
+app.use("/topologyapi/geomaps", geoMapRouter);
+app.use("/topologyapi/performance", performanceRouter);
+app.use("/topologyapi/templates", templateRouter);
 
-// Define a route to serve images from the public/images folder
+// --------------------
+// STATIC FILE SERVE
+// --------------------
 app.use(express.static("public"));
 app.use(express.static("public/uploads"));
 
-// Add express-winston error logging middleware after your routes
+// --------------------
+// LOGGING + ERRORS
+// --------------------
 app.use(expressWinston.errorLogger({
   winstonInstance: logger
 }));
 
-// Error handling middleware
 app.use((err, req, res, next) => {
   logger.error('Error occurred', {
     message: err.message,

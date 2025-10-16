@@ -1,10 +1,10 @@
 import React, { useEffect, useState, useRef } from "react";
 import { Handle, useStore, NodeToolbar } from "reactflow";
 import '@reactflow/node-resizer/dist/style.css';
-import '../nodes.css';
+import '../../assets/nodes.css';
 import Typography from '@mui/material/Typography';
 import States from "../utils/States.js";
-import { getIconName } from "./utills/index";
+import { getIconName } from "./utils/index";
 import utilFunc from "../utils/func.js";
 import HostContext from "../Contexts/HostContext.js";
 import StorageIcon from '@mui/icons-material/Storage';
@@ -33,6 +33,7 @@ const Host = ({ data, selected }) => {
     const [iconImage, setIconImage] = useState(
         data.appearance.iconSet === null ? HostIcon : data.appearance.iconSet
     );
+    const [currentBeData, setCurrentBeData] = useState(null);
 
     const handleHover = () => {
         !data.labelData.enabled && setHoverd(true);
@@ -82,6 +83,17 @@ const Host = ({ data, selected }) => {
     }, [data, node]);
 
     useEffect(() => {
+        // Ignore soft state state_type = 0
+        // Only update on hard state changes state_type = 1
+        if (node.be_data) {
+            // Soft state
+            if (node.be_data.state_type === 0) {
+                console.log('Soft state detected, ignoring state update for node:', node.id);
+                delete node.be_data.state;
+                node.be_data.state = currentBeData ? currentBeData.state : node.be_data.state;
+            }
+        }
+        setCurrentBeData(node.be_data);
         updateBeData();
     }, [node, node.be_data]);
 
@@ -140,49 +152,37 @@ const Host = ({ data, selected }) => {
                 <div
                     style={{
                         position: "absolute",
-                        bottom: "-22px",
-                        minWidth: "90px",
+                        bottom: "-12px",
                         opacity: invalidObject ? 0.3 : 1,
+                        padding: "0px 3px"
                     }}
                 >
                     {hoverd ? (
                         <Typography
-                            variant="body1"
+                            variant="body2"
                             sx={{
-                                textAlign: "center",
-                                lineHeight: "1.0",
-                                fontSize: "6px",
-                                color: "#fff",
+                                textAlign: 'center',
                                 background: labelStateColor,
-                                width: "fit-content",
-                                marginLeft: "auto",
-                                marginRight: "auto",
-                                padding: "2px 3px",
-                                borderRadius: "3px",
-                            }}
-                        >
+                                borderRadius: '3px',
+                                fontSize: '0.4rem',
+                                padding: '0px 3px',
+                                width: 'max-content',
+                            }}>
                             {label}
                         </Typography>
                     ) : (
                         data.labelData.enabled && (
                             <Typography
-                                variant="body1"
+                                variant="body2"
                                 sx={{
-                                    textAlign: "center",
-                                    lineHeight: "1.0",
-                                    fontSize: "6px",
-                                    color: "#fff",
+                                    textAlign: 'center',
                                     background: labelStateColor,
-                                    width: "fit-content",
-                                    marginLeft: "auto",
-                                    marginRight: "auto",
-                                    padding: "2px 3px",
-                                    borderRadius: "3px",
-                                }}
-                            >
-                                {data.labelData.custom
-                                    ? data.labelData.value
-                                    : data.general.host_name ?? node.type}
+                                    borderRadius: '3px',
+                                    fontSize: '0.4rem',
+                                    width: 'max-content',
+                                    padding: '0px 3px',
+                                }}>
+                                {data.labelData.custom ? data.labelData.value : (data.general.host_name ?? node.type)}
                             </Typography>
                         )
                     )}

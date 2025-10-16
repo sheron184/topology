@@ -6,6 +6,7 @@ const util = require('util');
 const readDirAsync = util.promisify(fs.readdir);
 const { acl } = require('../axios.js');
 const { centreon_clapi } = require('./broker/v2/func/centreon_clapi.js');
+const { cronData } = require("../services/cron.js");
 
 router.use(express.json());
 
@@ -108,6 +109,10 @@ router.get('/check/module', async (req, res) => {
 router.get('/contactgroups', async (req, res) => {
     const cg = await centreon_clapi.contactGroups();
     res.json(cg);
+});
+
+router.get('/cron/data', async (req, res) => {
+    res.json(cronData);
 });
 
 module.exports = router;

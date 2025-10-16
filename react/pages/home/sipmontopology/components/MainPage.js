@@ -17,9 +17,9 @@ import IconButton from '@mui/material/IconButton';
 import Divider from '@mui/material/Divider';
 import AddIcon from '@mui/icons-material/Add';
 import Skeleton from '@mui/material/Skeleton';
-import './index.css';
-import { axiosExpress } from './api';
-import States from './States';
+import '../assets/index.css';
+import { axiosExpress } from './utils/api.js';
+import States from './utils/States';
 import InsertEmoticonIcon from '@mui/icons-material/InsertEmoticon';
 import SentimentDissatisfiedIcon from '@mui/icons-material/SentimentDissatisfied';
 import SentimentVeryDissatisfiedIcon from '@mui/icons-material/SentimentVeryDissatisfied';
@@ -32,6 +32,7 @@ import Autocomplete from '@mui/material/Autocomplete';
 import Select from '@mui/material/Select';
 import MenuItem from '@mui/material/MenuItem';
 import Tooltip from '@mui/material/Tooltip';
+import { BATCH_SIZE } from './lib/constants';
 
 const counterStyles = {
     display: 'flex',
@@ -47,7 +48,7 @@ const counterStyles = {
     cursor: 'pointer',
 };
 
-const baseUrl = `http://${window.location.hostname}/sipmon/home/sipmontopology/`;
+const baseUrl = `${window.location.protocol}//${window.location.hostname}/sipmon/home/sipmontopology/`;
 
 const MainPage = () => {
     const [dashboards, setDashboards] = useState([]);
@@ -62,12 +63,12 @@ const MainPage = () => {
     async function pollingMaps(batch) {
         await axiosExpress.get(`/maps/acl/all?states=1&batch=${batch}`).then(async (res) => {
             // Update received data
-            setDashboards((prev) => prev.concat(res.data));
-            setFilteredDashboards((prev) => prev.concat(res.data));
+            setDashboards((prev) => prev.concat(res.data.data));
+            setFilteredDashboards((prev) => prev.concat(res.data.data));
             // Remove loader
             setLoading(false);
             // If the receive is less than batchsize means all are fetched
-            if (res.data.length === 3) {
+            if (res.data.batch === BATCH_SIZE) {
                 // Next polling cycle
                 pollingMaps(batch + 1);
             } else {
@@ -95,8 +96,15 @@ const MainPage = () => {
         }
     }
 
+    async function test() {
+        await axiosExpress.get('/hosts').then((res) => {
+            console.log(res.data);
+        });
+    }
+
     useEffect(() => {
         initData();
+        // test();
     }, []);
 
     const pickstateEmoji = (state) => {
@@ -221,7 +229,7 @@ const MainPage = () => {
                     lg={3}
                     onMouseLeave={() => { handleMouseLeave(card) }}
                     onMouseOver={() => { handleMouseEnter(card) }}>
-                    <Link to={`/home/sipmontopology/?view=${card.id}`} style={{ textDecoration: 'none' }}>
+                    <Link to={`/home/sipmontopology?view=${card.id}`} style={{ textDecoration: 'none' }}>
                         <Card
                             sx={{
                                 border: `2px solid ${States.map[card.state].color}`,
@@ -268,6 +276,7 @@ const MainPage = () => {
                                         id={`label_${card.id}`}
                                         ref={labelRef}
                                         variant="body1"
+                                        sx={{ fontSize: '14px' }}
                                         color="textSecondary">
                                         {card.label}
                                     </Typography>
@@ -282,7 +291,7 @@ const MainPage = () => {
                                             marginRight: '10px'
                                         }}>
                                             <Tooltip title="Hosts" sx={{ width: '50px' }}>
-                                                <Typography variant="body1">Hosts</Typography>
+                                                <Typography variant="body1" sx={{ fontSize: '14px' }}>Hosts</Typography>
                                             </Tooltip>
                                         </div>
                                         <div style={{
@@ -335,7 +344,7 @@ const MainPage = () => {
                                             marginRight: '10px'
                                         }}>
                                             <Tooltip title="Services" sx={{ width: '50px' }}>
-                                                <Typography variant="body1">Services</Typography>
+                                                <Typography variant="body1" sx={{ fontSize: '14px' }}>Services</Typography>
                                             </Tooltip>
                                         </div>
                                         <div style={{

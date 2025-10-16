@@ -33,7 +33,7 @@ function processString(input) {
 const centreon_clapi = {
     hostsOfAGroup: async (group_name) => {
         try {
-            const result = await execCmd(`centreon -u admin -p '${SIPMON_PASSWORD}' -o HG -a getmember -v '${group_name}'`);
+            const result = await execCmd(`centreon -u admin_api -p '${SIPMON_PASSWORD}' -o HG -a getmember -v '${group_name}'`);
             return processString(result);
         } catch (error) {
             console.error('Error in hostsOfAGroup:', error.message);
@@ -42,10 +42,10 @@ const centreon_clapi = {
     },
     contactGroups: async () => {
         try {
-            const result = await execCmd(`centreon -u admin -p '${SIPMON_PASSWORD}' -o CG -a show`);
+            const result = await execCmd(`centreon -u admin_api -p '${SIPMON_PASSWORD}' -o CG -a show`);
             const json = processString(result);
             return await Promise.all(json.map(async (group) => {
-                const contactResult = await execCmd(`centreon -u admin -p '${SIPMON_PASSWORD}' -o CG -a getcontact -v "${group.name}"`);
+                const contactResult = await execCmd(`centreon -u admin_api -p '${SIPMON_PASSWORD}' -o CG -a getcontact -v "${group.name}"`);
                 group.contacts = processString(contactResult);
                 return group;
             }));

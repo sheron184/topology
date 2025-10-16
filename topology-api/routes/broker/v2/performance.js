@@ -5,7 +5,7 @@ const { brokerData } = require("./func/broker_data");
 router.use(express.json());
 
 router.get(
-  "/hosts/:host_id/services/:service_id/metrics/performance",
+  "/hosts/:host_id/services/:service_id/metrics",
   // /hosts/17/services/111/metrics/performance
   async (req, res) => {
     const { host_id, service_id } = req.params;
