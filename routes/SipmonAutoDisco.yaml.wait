@@ -1,0 +1,5 @@
+autodisco.greetings:
+  methods: GET
+  path: /autodisco/greetings
+  controller: 'Sipmon\Application\Controller\AutoDisco::greetings'
+  condition: "request.attributes.get('version') >= 20.10"

@@ -1,0 +1,108 @@
+{
+  "map": {
+    "id": "test23_1734361539404",
+    "title": "test23",
+    "state": 0,
+    "ignore_state": {
+      "host": [],
+      "service": [],
+      "hostgroup": [],
+      "servicegroup": [],
+      "map": [],
+      "metric": []
+    },
+    "state_type": "soft",
+    "contact": 1,
+    "label": "Contains 0 CRITICAL, 0 DOWN, 0 WARNING, 0 UNKNOWN.",
+    "nodes": [
+      {
+        "width": 300,
+        "height": 352,
+        "id": "1734361821653-ny4w3mzyr5c",
+        "type": "metrictable",
+        "position": {
+          "x": 206.66209921491588,
+          "y": 122.41223613343382
+        },
+        "customData": {
+          "rotation": 0
+        },
+        "data": {
+          "label": "metrictable",
+          "id": "1734361821653-ny4w3mzyr5c",
+          "index": 1,
+          "general": {
+            "service_id": 379,
+            "service_description": "cpu",
+            "host_id": 35,
+            "host_name": "hqsipmon",
+            "enable": true,
+            "show_all_metrics": true,
+            "selected_metrics": []
+          },
+          "appearance": {
+            "viewType": null,
+            "iconSet": null,
+            "iconSize": null,
+            "enable": false
+          },
+          "labelProps": {
+            "enable": true
+          },
+          "status": {
+            "status": []
+          },
+          "labelData": {
+            "enabled": true,
+            "value": "Custom Label",
+            "custom": false
+          },
+          "action": {
+            "url": null
+          },
+          "icon": null,
+          "locked": false
+        },
+        "style": {
+          "zIndex": 1000,
+          "width": 300,
+          "height": 352
+        },
+        "be_data": null,
+        "other_be_data": {
+          "services": []
+        },
+        "selected": true,
+        "dragging": false,
+        "positionAbsolute": {
+          "x": 206.66209921491588,
+          "y": 122.41223613343382
+        },
+        "resizing": true
+      }
+    ],
+    "edges": [],
+    "processed_data": {
+      "nodes": {
+        "host": [],
+        "service": [],
+        "hostgroup": [],
+        "servicegroup": [],
+        "map": [],
+        "metric": []
+      },
+      "edges": {
+        "host": [],
+        "service": [],
+        "hostgroup": [],
+        "servicegroup": [],
+        "map": [],
+        "metric": []
+      },
+      "hosts": [],
+      "services": [],
+      "host_id_list": [],
+      "service_id_list": []
+    }
+  }
+}

@@ -1,0 +1,911 @@
+{
+    "map": {
+        "id": "MUS-CSD-F1-S1_1760522401",
+        "title": "MUS-CSD-F1-S1",
+        "state": 2,
+        "ignore_state": {
+            "host": [],
+            "service": [],
+            "hostgroup": [],
+            "servicegroup": [],
+            "map": [],
+            "metric": []
+        },
+        "state_type": "soft",
+        "contact": 1,
+        "label": "Contains 0 DOWN, 0 UNREACHABLE HOSTS. 0 WARNING, 0 CRITICAL, 0 UNKNOWN SERVICES.",
+        "nodes": [
+            {
+                "width": 50,
+                "height": 50,
+                "id": "autohost-3102",
+                "type": "host",
+                "position": {
+                    "x": -400,
+                    "y": 300
+                },
+                "customData": {
+                    "rotation": 0
+                },
+                "data": {
+                    "label": "host",
+                    "id": "autohost-3102",
+                    "type": "host",
+                    "index": 1,
+                    "general": {
+                        "host_name": "MUS-CSD-F1-S1",
+                        "enable": true,
+                        "host_id": 3102
+                    },
+                    "appearance": {
+                        "viewType": null,
+                        "iconSet": "dashboard_layer3_switch_ok.png",
+                        "enable": true,
+                        "iconDir": "images"
+                    },
+                    "labelProps": {
+                        "enable": true
+                    },
+                    "status": {
+                        "status": []
+                    },
+                    "labelData": {
+                        "enabled": true,
+                        "value": "MUS-CSD-F1-S1",
+                        "custom": false
+                    },
+                    "action": {
+                        "url": null
+                    },
+                    "icon": null,
+                    "locked": false
+                },
+                "style": {
+                    "zIndex": 1000
+                },
+                "be_data": null,
+                "other_be_data": {
+                    "services": []
+                },
+                "selected": true,
+                "dragging": false,
+                "positionAbsolute": {
+                    "x": -400,
+                    "y": 300
+                }
+            },
+            {
+                "width": 25,
+                "height": 25,
+                "id": "autohost-3333",
+                "type": "host",
+                "position": {
+                    "x": -50,
+                    "y": 0
+                },
+                "customData": {
+                    "rotation": 0
+                },
+                "data": {
+                    "label": "host",
+                    "id": "autohost-3333",
+                    "type": "host",
+                    "index": 2,
+                    "general": {
+                        "host_name": "SEPBCC4935181E6",
+                        "enable": true,
+                        "host_id": 3333
+                    },
+                    "appearance": {
+                        "viewType": null,
+                        "iconSet": "phone_ok.png",
+                        "enable": true,
+                        "iconDir": "images"
+                    },
+                    "labelProps": {
+                        "enable": true
+                    },
+                    "status": {
+                        "status": []
+                    },
+                    "labelData": {
+                        "enabled": true,
+                        "value": "SEPBCC4935181E6",
+                        "custom": false
+                    },
+                    "action": {
+                        "url": null
+                    },
+                    "icon": null,
+                    "locked": false
+                },
+                "style": {
+                    "zIndex": 1000
+                },
+                "be_data": null,
+                "other_be_data": {
+                    "services": []
+                },
+                "selected": true,
+                "dragging": false,
+                "positionAbsolute": {
+                    "x": -50,
+                    "y": 0
+                }
+            },
+            {
+                "width": 25,
+                "height": 25,
+                "id": "autohost-3334",
+                "type": "host",
+                "position": {
+                    "x": 25,
+                    "y": 0
+                },
+                "customData": {
+                    "rotation": 0
+                },
+                "data": {
+                    "label": "host",
+                    "id": "autohost-3334",
+                    "type": "host",
+                    "index": 3,
+                    "general": {
+                        "host_name": "SEPBCC4935180FA",
+                        "enable": true,
+                        "host_id": 3334
+                    },
+                    "appearance": {
+                        "viewType": null,
+                        "iconSet": "phone_ok.png",
+                        "enable": true,
+                        "iconDir": "images"
+                    },
+                    "labelProps": {
+                        "enable": true
+                    },
+                    "status": {
+                        "status": []
+                    },
+                    "labelData": {
+                        "enabled": true,
+                        "value": "SEPBCC4935180FA",
+                        "custom": false
+                    },
+                    "action": {
+                        "url": null
+                    },
+                    "icon": null,
+                    "locked": false
+                },
+                "style": {
+                    "zIndex": 1000
+                },
+                "be_data": null,
+                "other_be_data": {
+                    "services": []
+                },
+                "selected": true,
+                "dragging": false,
+                "positionAbsolute": {
+                    "x": 25,
+                    "y": 0
+                }
+            },
+            {
+                "width": 25,
+                "height": 25,
+                "id": "autohost-3335",
+                "type": "host",
+                "position": {
+                    "x": 100,
+                    "y": 0
+                },
+                "customData": {
+                    "rotation": 0
+                },
+                "data": {
+                    "label": "host",
+                    "id": "autohost-3335",
+                    "type": "host",
+                    "index": 4,
+                    "general": {
+                        "host_name": "SEP44AE25DE6F46",
+                        "enable": true,
+                        "host_id": 3335
+                    },
+                    "appearance": {
+                        "viewType": null,
+                        "iconSet": "phone_ok.png",
+                        "enable": true,
+                        "iconDir": "images"
+                    },
+                    "labelProps": {
+                        "enable": true
+                    },
+                    "status": {
+                        "status": []
+                    },
+                    "labelData": {
+                        "enabled": true,
+                        "value": "SEP44AE25DE6F46",
+                        "custom": false
+                    },
+                    "action": {
+                        "url": null
+                    },
+                    "icon": null,
+                    "locked": false
+                },
+                "style": {
+                    "zIndex": 1000
+                },
+                "be_data": null,
+                "other_be_data": {
+                    "services": []
+                },
+                "selected": true,
+                "dragging": false,
+                "positionAbsolute": {
+                    "x": 100,
+                    "y": 0
+                }
+            },
+            {
+                "width": 25,
+                "height": 25,
+                "id": "autohost-3336",
+                "type": "host",
+                "position": {
+                    "x": 175,
+                    "y": 0
+                },
+                "customData": {
+                    "rotation": 0
+                },
+                "data": {
+                    "label": "host",
+                    "id": "autohost-3336",
+                    "type": "host",
+                    "index": 5,
+                    "general": {
+                        "host_name": "SEPE8EB34EC8F10",
+                        "enable": true,
+                        "host_id": 3336
+                    },
+                    "appearance": {
+                        "viewType": null,
+                        "iconSet": "phone_ok.png",
+                        "enable": true,
+                        "iconDir": "images"
+                    },
+                    "labelProps": {
+                        "enable": true
+                    },
+                    "status": {
+                        "status": []
+                    },
+                    "labelData": {
+                        "enabled": true,
+                        "value": "SEPE8EB34EC8F10",
+                        "custom": false
+                    },
+                    "action": {
+                        "url": null
+                    },
+                    "icon": null,
+                    "locked": false
+                },
+                "style": {
+                    "zIndex": 1000
+                },
+                "be_data": null,
+                "other_be_data": {
+                    "services": []
+                },
+                "selected": true,
+                "dragging": false,
+                "positionAbsolute": {
+                    "x": 175,
+                    "y": 0
+                }
+            },
+            {
+                "width": 25,
+                "height": 25,
+                "id": "autohost-3338",
+                "type": "host",
+                "position": {
+                    "x": 250,
+                    "y": 0
+                },
+                "customData": {
+                    "rotation": 0
+                },
+                "data": {
+                    "label": "host",
+                    "id": "autohost-3338",
+                    "type": "host",
+                    "index": 6,
+                    "general": {
+                        "host_name": "SEPE8EB34EC86FC",
+                        "enable": true,
+                        "host_id": 3338
+                    },
+                    "appearance": {
+                        "viewType": null,
+                        "iconSet": "phone_ok.png",
+                        "enable": true,
+                        "iconDir": "images"
+                    },
+                    "labelProps": {
+                        "enable": true
+                    },
+                    "status": {
+                        "status": []
+                    },
+                    "labelData": {
+                        "enabled": true,
+                        "value": "SEPE8EB34EC86FC",
+                        "custom": false
+                    },
+                    "action": {
+                        "url": null
+                    },
+                    "icon": null,
+                    "locked": false
+                },
+                "style": {
+                    "zIndex": 1000
+                },
+                "be_data": null,
+                "other_be_data": {
+                    "services": []
+                },
+                "selected": true,
+                "dragging": false,
+                "positionAbsolute": {
+                    "x": 250,
+                    "y": 0
+                }
+            },
+            {
+                "width": 25,
+                "height": 25,
+                "id": "autohost-3339",
+                "type": "host",
+                "position": {
+                    "x": 325,
+                    "y": 0
+                },
+                "customData": {
+                    "rotation": 0
+                },
+                "data": {
+                    "label": "host",
+                    "id": "autohost-3339",
+                    "type": "host",
+                    "index": 7,
+                    "general": {
+                        "host_name": "SEPBCC49351B1D8",
+                        "enable": true,
+                        "host_id": 3339
+                    },
+                    "appearance": {
+                        "viewType": null,
+                        "iconSet": "phone_ok.png",
+                        "enable": true,
+                        "iconDir": "images"
+                    },
+                    "labelProps": {
+                        "enable": true
+                    },
+                    "status": {
+                        "status": []
+                    },
+                    "labelData": {
+                        "enabled": true,
+                        "value": "SEPBCC49351B1D8",
+                        "custom": false
+                    },
+                    "action": {
+                        "url": null
+                    },
+                    "icon": null,
+                    "locked": false
+                },
+                "style": {
+                    "zIndex": 1000
+                },
+                "be_data": null,
+                "other_be_data": {
+                    "services": []
+                },
+                "selected": true,
+                "dragging": false,
+                "positionAbsolute": {
+                    "x": 325,
+                    "y": 0
+                }
+            },
+            {
+                "width": 25,
+                "height": 25,
+                "id": "autohost-3340",
+                "type": "host",
+                "position": {
+                    "x": 400,
+                    "y": 0
+                },
+                "customData": {
+                    "rotation": 0
+                },
+                "data": {
+                    "label": "host",
+                    "id": "autohost-3340",
+                    "type": "host",
+                    "index": 8,
+                    "general": {
+                        "host_name": "SEPBCC493518A82",
+                        "enable": true,
+                        "host_id": 3340
+                    },
+                    "appearance": {
+                        "viewType": null,
+                        "iconSet": "phone_ok.png",
+                        "enable": true,
+                        "iconDir": "images"
+                    },
+                    "labelProps": {
+                        "enable": true
+                    },
+                    "status": {
+                        "status": []
+                    },
+                    "labelData": {
+                        "enabled": true,
+                        "value": "SEPBCC493518A82",
+                        "custom": false
+                    },
+                    "action": {
+                        "url": null
+                    },
+                    "icon": null,
+                    "locked": false
+                },
+                "style": {
+                    "zIndex": 1000
+                },
+                "be_data": null,
+                "other_be_data": {
+                    "services": []
+                },
+                "selected": true,
+                "dragging": false,
+                "positionAbsolute": {
+                    "x": 400,
+                    "y": 0
+                }
+            },
+            {
+                "width": 25,
+                "height": 25,
+                "id": "autohost-3341",
+                "type": "host",
+                "position": {
+                    "x": 475,
+                    "y": 0
+                },
+                "customData": {
+                    "rotation": 0
+                },
+                "data": {
+                    "label": "host",
+                    "id": "autohost-3341",
+                    "type": "host",
+                    "index": 9,
+                    "general": {
+                        "host_name": "SEPBCC49351A996",
+                        "enable": true,
+                        "host_id": 3341
+                    },
+                    "appearance": {
+                        "viewType": null,
+                        "iconSet": "phone_ok.png",
+                        "enable": true,
+                        "iconDir": "images"
+                    },
+                    "labelProps": {
+                        "enable": true
+                    },
+                    "status": {
+                        "status": []
+                    },
+                    "labelData": {
+                        "enabled": true,
+                        "value": "SEPBCC49351A996",
+                        "custom": false
+                    },
+                    "action": {
+                        "url": null
+                    },
+                    "icon": null,
+                    "locked": false
+                },
+                "style": {
+                    "zIndex": 1000
+                },
+                "be_data": null,
+                "other_be_data": {
+                    "services": []
+                },
+                "selected": true,
+                "dragging": false,
+                "positionAbsolute": {
+                    "x": 475,
+                    "y": 0
+                }
+            }
+        ],
+        "edges": [
+            {
+                "source": "autohost-3102",
+                "sourceHandle": "autohost-3102.right2",
+                "target": "autohost-3333",
+                "targetHandle": "autohost-3333.right2",
+                "isConnectable": true,
+                "isDraggable": true,
+                "type": "ToEdge",
+                "be_data": null,
+                "index": 1,
+                "locked": false,
+                "customTwoWay": false,
+                "otherEdge": false,
+                "animated": false,
+                "dataFlowAnimated": false,
+                "data": {
+                    "appearance": {
+                        "viewType": null,
+                        "customInterfaceLabelPos": false,
+                        "interfaceLabelPos": {
+                            "inx": 0,
+                            "iny": 0,
+                            "outx": 0,
+                            "outy": 0
+                        },
+                        "displayInOutTraffic": true,
+                        "displayInOutTrafficPrecentage": false,
+                        "displayOnlyTrafficPercentage": false,
+                        "labelFontSize": 8,
+                        "strokeWidth": 1,
+                        "defaultAnimated": true,
+                        "dataFlowAnimated": true
+                    },
+                    "general": {
+                        "type": null,
+                        "params": null
+                    },
+                    "status": []
+                },
+                "id": "reactflow__edge-31023102.right2-33333333.right2",
+                "other_be_data": {
+                    "services": []
+                }
+            },
+            {
+                "source": "autohost-3102",
+                "sourceHandle": "autohost-3102.right2",
+                "target": "autohost-3334",
+                "targetHandle": "autohost-3334.right2",
+                "isConnectable": true,
+                "isDraggable": true,
+                "type": "ToEdge",
+                "be_data": null,
+                "index": 2,
+                "locked": false,
+                "customTwoWay": false,
+                "otherEdge": false,
+                "animated": false,
+                "dataFlowAnimated": false,
+                "data": {
+                    "appearance": {
+                        "viewType": null,
+                        "customInterfaceLabelPos": false,
+                        "interfaceLabelPos": {
+                            "inx": 0,
+                            "iny": 0,
+                            "outx": 0,
+                            "outy": 0
+                        },
+                        "displayInOutTraffic": true,
+                        "displayInOutTrafficPrecentage": false,
+                        "displayOnlyTrafficPercentage": false,
+                        "labelFontSize": 8,
+                        "strokeWidth": 1,
+                        "defaultAnimated": true,
+                        "dataFlowAnimated": true
+                    },
+                    "general": {
+                        "type": null,
+                        "params": null
+                    },
+                    "status": []
+                },
+                "id": "reactflow__edge-31023102.right2-33343334.right2",
+                "other_be_data": {
+                    "services": []
+                }
+            },
+            {
+                "source": "autohost-3102",
+                "sourceHandle": "autohost-3102.right2",
+                "target": "autohost-3335",
+                "targetHandle": "autohost-3335.right2",
+                "isConnectable": true,
+                "isDraggable": true,
+                "type": "ToEdge",
+                "be_data": null,
+                "index": 3,
+                "locked": false,
+                "customTwoWay": false,
+                "otherEdge": false,
+                "animated": false,
+                "dataFlowAnimated": false,
+                "data": {
+                    "appearance": {
+                        "viewType": null,
+                        "customInterfaceLabelPos": false,
+                        "interfaceLabelPos": {
+                            "inx": 0,
+                            "iny": 0,
+                            "outx": 0,
+                            "outy": 0
+                        },
+                        "displayInOutTraffic": true,
+                        "displayInOutTrafficPrecentage": false,
+                        "displayOnlyTrafficPercentage": false,
+                        "labelFontSize": 8,
+                        "strokeWidth": 1,
+                        "defaultAnimated": true,
+                        "dataFlowAnimated": true
+                    },
+                    "general": {
+                        "type": null,
+                        "params": null
+                    },
+                    "status": []
+                },
+                "id": "reactflow__edge-31023102.right2-33353335.right2",
+                "other_be_data": {
+                    "services": []
+                }
+            },
+            {
+                "source": "autohost-3102",
+                "sourceHandle": "autohost-3102.right2",
+                "target": "autohost-3336",
+                "targetHandle": "autohost-3336.right2",
+                "isConnectable": true,
+                "isDraggable": true,
+                "type": "ToEdge",
+                "be_data": null,
+                "index": 4,
+                "locked": false,
+                "customTwoWay": false,
+                "otherEdge": false,
+                "animated": false,
+                "dataFlowAnimated": false,
+                "data": {
+                    "appearance": {
+                        "viewType": null,
+                        "customInterfaceLabelPos": false,
+                        "interfaceLabelPos": {
+                            "inx": 0,
+                            "iny": 0,
+                            "outx": 0,
+                            "outy": 0
+                        },
+                        "displayInOutTraffic": true,
+                        "displayInOutTrafficPrecentage": false,
+                        "displayOnlyTrafficPercentage": false,
+                        "labelFontSize": 8,
+                        "strokeWidth": 1,
+                        "defaultAnimated": true,
+                        "dataFlowAnimated": true
+                    },
+                    "general": {
+                        "type": null,
+                        "params": null
+                    },
+                    "status": []
+                },
+                "id": "reactflow__edge-31023102.right2-33363336.right2",
+                "other_be_data": {
+                    "services": []
+                }
+            },
+            {
+                "source": "autohost-3102",
+                "sourceHandle": "autohost-3102.right2",
+                "target": "autohost-3338",
+                "targetHandle": "autohost-3338.right2",
+                "isConnectable": true,
+                "isDraggable": true,
+                "type": "ToEdge",
+                "be_data": null,
+                "index": 5,
+                "locked": false,
+                "customTwoWay": false,
+                "otherEdge": false,
+                "animated": false,
+                "dataFlowAnimated": false,
+                "data": {
+                    "appearance": {
+                        "viewType": null,
+                        "customInterfaceLabelPos": false,
+                        "interfaceLabelPos": {
+                            "inx": 0,
+                            "iny": 0,
+                            "outx": 0,
+                            "outy": 0
+                        },
+                        "displayInOutTraffic": true,
+                        "displayInOutTrafficPrecentage": false,
+                        "displayOnlyTrafficPercentage": false,
+                        "labelFontSize": 8,
+                        "strokeWidth": 1,
+                        "defaultAnimated": true,
+                        "dataFlowAnimated": true
+                    },
+                    "general": {
+                        "type": null,
+                        "params": null
+                    },
+                    "status": []
+                },
+                "id": "reactflow__edge-31023102.right2-33383338.right2",
+                "other_be_data": {
+                    "services": []
+                }
+            },
+            {
+                "source": "autohost-3102",
+                "sourceHandle": "autohost-3102.right2",
+                "target": "autohost-3339",
+                "targetHandle": "autohost-3339.right2",
+                "isConnectable": true,
+                "isDraggable": true,
+                "type": "ToEdge",
+                "be_data": null,
+                "index": 6,
+                "locked": false,
+                "customTwoWay": false,
+                "otherEdge": false,
+                "animated": false,
+                "dataFlowAnimated": false,
+                "data": {
+                    "appearance": {
+                        "viewType": null,
+                        "customInterfaceLabelPos": false,
+                        "interfaceLabelPos": {
+                            "inx": 0,
+                            "iny": 0,
+                            "outx": 0,
+                            "outy": 0
+                        },
+                        "displayInOutTraffic": true,
+                        "displayInOutTrafficPrecentage": false,
+                        "displayOnlyTrafficPercentage": false,
+                        "labelFontSize": 8,
+                        "strokeWidth": 1,
+                        "defaultAnimated": true,
+                        "dataFlowAnimated": true
+                    },
+                    "general": {
+                        "type": null,
+                        "params": null
+                    },
+                    "status": []
+                },
+                "id": "reactflow__edge-31023102.right2-33393339.right2",
+                "other_be_data": {
+                    "services": []
+                }
+            },
+            {
+                "source": "autohost-3102",
+                "sourceHandle": "autohost-3102.right2",
+                "target": "autohost-3340",
+                "targetHandle": "autohost-3340.right2",
+                "isConnectable": true,
+                "isDraggable": true,
+                "type": "ToEdge",
+                "be_data": null,
+                "index": 7,
+                "locked": false,
+                "customTwoWay": false,
+                "otherEdge": false,
+                "animated": false,
+                "dataFlowAnimated": false,
+                "data": {
+                    "appearance": {
+                        "viewType": null,
+                        "customInterfaceLabelPos": false,
+                        "interfaceLabelPos": {
+                            "inx": 0,
+                            "iny": 0,
+                            "outx": 0,
+                            "outy": 0
+                        },
+                        "displayInOutTraffic": true,
+                        "displayInOutTrafficPrecentage": false,
+                        "displayOnlyTrafficPercentage": false,
+                        "labelFontSize": 8,
+                        "strokeWidth": 1,
+                        "defaultAnimated": true,
+                        "dataFlowAnimated": true
+                    },
+                    "general": {
+                        "type": null,
+                        "params": null
+                    },
+                    "status": []
+                },
+                "id": "reactflow__edge-31023102.right2-33403340.right2",
+                "other_be_data": {
+                    "services": []
+                }
+            },
+            {
+                "source": "autohost-3102",
+                "sourceHandle": "autohost-3102.right2",
+                "target": "autohost-3341",
+                "targetHandle": "autohost-3341.right2",
+                "isConnectable": true,
+                "isDraggable": true,
+                "type": "ToEdge",
+                "be_data": null,
+                "index": 8,
+                "locked": false,
+                "customTwoWay": false,
+                "otherEdge": false,
+                "animated": false,
+                "dataFlowAnimated": false,
+                "data": {
+                    "appearance": {
+                        "viewType": null,
+                        "customInterfaceLabelPos": false,
+                        "interfaceLabelPos": {
+                            "inx": 0,
+                            "iny": 0,
+                            "outx": 0,
+                            "outy": 0
+                        },
+                        "displayInOutTraffic": true,
+                        "displayInOutTrafficPrecentage": false,
+                        "displayOnlyTrafficPercentage": false,
+                        "labelFontSize": 8,
+                        "strokeWidth": 1,
+                        "defaultAnimated": true,
+                        "dataFlowAnimated": true
+                    },
+                    "general": {
+                        "type": null,
+                        "params": null
+                    },
+                    "status": []
+                },
+                "id": "reactflow__edge-31023102.right2-33413341.right2",
+                "other_be_data": {
+                    "services": []
+                }
+            }
+        ],
+        "acl_data": {
+            "map_name": "MUS-CSD-F1-S1",
+            "map_id": "MUS-CSD-F1-S1_1760522401",
+            "edit": 1,
+            "is_admin": "1"
+        }
+    }
+}

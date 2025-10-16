@@ -1,0 +1,2079 @@
+{
+  "map": {
+    "id": "ACT-TEST2_1734070482635",
+    "title": "ACT-TEST2",
+    "state": 0,
+    "ignore_state": {
+      "host": [],
+      "service": [],
+      "hostgroup": [],
+      "servicegroup": [],
+      "map": [],
+      "metric": []
+    },
+    "state_type": "soft",
+    "contact": 1,
+    "label": "Contains 0 CRITICAL, 0 DOWN, 0 WARNING, 0 UNKNOWN.",
+    "nodes": [
+      {
+        "width": 234,
+        "height": 76,
+        "id": "1734070520136-jvs9vtqmsfi",
+        "type": "rectangle",
+        "position": {
+          "x": 112.79997253417969,
+          "y": -97.20000457763672
+        },
+        "customData": {
+          "rotation": 0
+        },
+        "data": {
+          "label": "rectangle",
+          "id": "1734070520136-jvs9vtqmsfi",
+          "index": 1,
+          "general": {
+            "label": ""
+          },
+          "appearance": {
+            "border_color": "#ccc",
+            "enable": true,
+            "background": "transparent",
+            "opacity": 1
+          },
+          "labelProps": {
+            "enable": false
+          },
+          "status": {
+            "status": []
+          },
+          "labelData": {
+            "enabled": true,
+            "value": "Custom Label",
+            "custom": false
+          },
+          "action": {
+            "url": null
+          },
+          "icon": null,
+          "locked": false
+        },
+        "style": {
+          "zIndex": 1000,
+          "width": 234,
+          "height": 76
+        },
+        "be_data": null,
+        "other_be_data": {
+          "services": []
+        },
+        "selected": false,
+        "positionAbsolute": {
+          "x": 112.79997253417969,
+          "y": -97.20000457763672
+        },
+        "dragging": false,
+        "resizing": false
+      },
+      {
+        "width": 27,
+        "height": 50,
+        "id": "1734070565913-cxstdh685ml",
+        "type": "label",
+        "position": {
+          "x": 217.2999725341797,
+          "y": -154.24002532958986
+        },
+        "customData": {
+          "rotation": 0
+        },
+        "data": {
+          "label": "label",
+          "id": "1734070565913-cxstdh685ml",
+          "index": 2,
+          "general": {
+            "label": "<p><span style=\"color: rgb(255, 255, 0);\">ACT</span></p>",
+            "enable": true,
+            "custom_component": "LabelGeneralView"
+          },
+          "appearance": {
+            "background": "#ccc",
+            "fontColor": "#111",
+            "enable": true,
+            "fontSize": "14"
+          },
+          "labelProps": {
+            "enable": false
+          },
+          "status": {
+            "status": []
+          },
+          "labelData": {
+            "enabled": true,
+            "value": "Custom Label",
+            "custom": false
+          },
+          "action": {
+            "url": null
+          },
+          "icon": null,
+          "locked": false
+        },
+        "style": {
+          "zIndex": 1000
+        },
+        "be_data": null,
+        "other_be_data": {
+          "services": []
+        },
+        "selected": false,
+        "positionAbsolute": {
+          "x": 217.2999725341797,
+          "y": -154.24002532958986
+        },
+        "dragging": false
+      },
+      {
+        "width": 22,
+        "height": 22,
+        "id": "1734070633032-j9v4b6bqr19",
+        "type": "hostgroup",
+        "position": {
+          "x": 143.2999725341797,
+          "y": -70.74002532958986
+        },
+        "customData": {
+          "rotation": 0
+        },
+        "data": {
+          "label": "hostgroup",
+          "id": "1734070633032-j9v4b6bqr19",
+          "index": 3,
+          "general": {
+            "group_name": "Test-ACT-Host-Group",
+            "enable": true,
+            "group_id": "1"
+          },
+          "appearance": {
+            "viewType": null,
+            "iconSet": "building1_ok.png",
+            "iconSize": null,
+            "enable": true,
+            "iconDir": "images"
+          },
+          "labelProps": {
+            "enable": true
+          },
+          "status": {
+            "status": []
+          },
+          "labelData": {
+            "enabled": true,
+            "value": "Test-ACT-Host-Group",
+            "custom": false
+          },
+          "action": {
+            "url": null
+          },
+          "icon": null,
+          "locked": false
+        },
+        "style": {
+          "zIndex": 1000,
+          "width": 22,
+          "height": 22
+        },
+        "be_data": null,
+        "selected": false,
+        "positionAbsolute": {
+          "x": 143.2999725341797,
+          "y": -70.74002532958986
+        },
+        "dragging": false,
+        "resizing": false,
+        "other_be_data": {
+          "services": []
+        }
+      },
+      {
+        "width": 24,
+        "height": 24,
+        "id": "1734070635010-b86tjawadkj",
+        "type": "servicegroup",
+        "position": {
+          "x": 285.2999725341797,
+          "y": -73.74002532958986
+        },
+        "customData": {
+          "rotation": 0
+        },
+        "data": {
+          "label": "servicegroup",
+          "id": "1734070635010-b86tjawadkj",
+          "index": 4,
+          "general": {
+            "group_name": "Test-ACT-Service-Group",
+            "enable": true,
+            "group_id": "1"
+          },
+          "appearance": {
+            "viewType": null,
+            "iconSet": "building2_ok.png",
+            "iconSize": null,
+            "enable": true,
+            "iconDir": "images"
+          },
+          "labelProps": {
+            "enable": true
+          },
+          "status": {
+            "status": []
+          },
+          "labelData": {
+            "enabled": true,
+            "value": "Test-ACT-Service-Group",
+            "custom": false
+          },
+          "action": {
+            "url": null
+          },
+          "icon": null,
+          "locked": false
+        },
+        "style": {
+          "zIndex": 1000,
+          "width": 24,
+          "height": 24
+        },
+        "be_data": null,
+        "positionAbsolute": {
+          "x": 285.2999725341797,
+          "y": -73.74002532958986
+        },
+        "selected": false,
+        "dragging": false,
+        "resizing": false,
+        "other_be_data": {
+          "services": []
+        }
+      },
+      {
+        "width": 27,
+        "height": 27,
+        "id": "1734070971025-2f799sism8s",
+        "type": "host",
+        "position": {
+          "x": 141.2999725341797,
+          "y": 63.259974670410145
+        },
+        "customData": {
+          "rotation": 0
+        },
+        "data": {
+          "label": "host",
+          "id": "1734070971025-2f799sism8s",
+          "index": 5,
+          "general": {
+            "host_name": "hqsipmon",
+            "enable": true,
+            "host_id": 35
+          },
+          "appearance": {
+            "viewType": null,
+            "iconSet": "building3d1_ok.png",
+            "iconSize": null,
+            "enable": true,
+            "iconDir": "images"
+          },
+          "labelProps": {
+            "enable": true
+          },
+          "status": {
+            "status": []
+          },
+          "labelData": {
+            "enabled": true,
+            "value": "hqsipmon",
+            "custom": false
+          },
+          "action": {
+            "url": null
+          },
+          "icon": null,
+          "locked": false
+        },
+        "style": {
+          "zIndex": 1000,
+          "width": 27,
+          "height": 27
+        },
+        "be_data": null,
+        "selected": false,
+        "positionAbsolute": {
+          "x": 141.2999725341797,
+          "y": 63.259974670410145
+        },
+        "dragging": false,
+        "resizing": false,
+        "other_be_data": {
+          "services": []
+        }
+      },
+      {
+        "width": 27,
+        "height": 27,
+        "id": "1734071017975-82i7v0ajhl",
+        "type": "service",
+        "position": {
+          "x": 361.7026459262312,
+          "y": -232.85883168016085
+        },
+        "customData": {
+          "rotation": 0
+        },
+        "data": {
+          "label": "service",
+          "id": "1734071017975-82i7v0ajhl",
+          "index": 6,
+          "general": {
+            "service_description": "cpu",
+            "service_id": 379,
+            "host_id": 35,
+            "enable": true,
+            "host_name": "hqsipmon"
+          },
+          "appearance": {
+            "viewType": null,
+            "iconSet": "building3_ok.png",
+            "iconSize": null,
+            "enable": true,
+            "iconDir": "images"
+          },
+          "labelProps": {
+            "enable": true
+          },
+          "status": {
+            "status": []
+          },
+          "labelData": {
+            "enabled": true,
+            "value": "cpu",
+            "custom": false
+          },
+          "action": {
+            "url": null
+          },
+          "icon": null,
+          "locked": false
+        },
+        "style": {
+          "zIndex": 1000,
+          "width": 27,
+          "height": 27
+        },
+        "be_data": null,
+        "selected": false,
+        "positionAbsolute": {
+          "x": 361.7026459262312,
+          "y": -232.85883168016085
+        },
+        "dragging": false,
+        "resizing": false,
+        "other_be_data": {
+          "services": []
+        }
+      },
+      {
+        "width": 27,
+        "height": 27,
+        "id": "1734071037399-4h9itl88tq6",
+        "type": "service",
+        "position": {
+          "x": 283.7999725341797,
+          "y": 26.759974670410145
+        },
+        "customData": {
+          "rotation": 0
+        },
+        "data": {
+          "label": "service",
+          "id": "1734071037399-4h9itl88tq6",
+          "index": 7,
+          "general": {
+            "service_description": "connection-time",
+            "service_id": 362,
+            "host_id": 35,
+            "enable": true,
+            "host_name": "hqsipmon"
+          },
+          "appearance": {
+            "viewType": null,
+            "iconSet": "building3_ok.png",
+            "iconSize": null,
+            "enable": true,
+            "iconDir": "images"
+          },
+          "labelProps": {
+            "enable": true
+          },
+          "status": {
+            "status": []
+          },
+          "labelData": {
+            "enabled": true,
+            "value": "connection-time",
+            "custom": false
+          },
+          "action": {
+            "url": null
+          },
+          "icon": null,
+          "locked": false
+        },
+        "style": {
+          "zIndex": 1000,
+          "width": 27,
+          "height": 27
+        },
+        "be_data": null,
+        "selected": false,
+        "positionAbsolute": {
+          "x": 283.7999725341797,
+          "y": 26.759974670410145
+        },
+        "dragging": false,
+        "resizing": false,
+        "other_be_data": {
+          "services": []
+        }
+      },
+      {
+        "width": 29,
+        "height": 45,
+        "id": "1734071076769-5y20i2a35lt",
+        "type": "metric",
+        "position": {
+          "x": 453.0157366011724,
+          "y": -186.7217728406804
+        },
+        "customData": {
+          "rotation": 0
+        },
+        "data": {
+          "label": "metric",
+          "id": "1734071076769-5y20i2a35lt",
+          "index": 8,
+          "general": {
+            "service_id": 379,
+            "service_description": "cpu",
+            "metric_id": 587,
+            "metric_name": "cpu_2",
+            "enable": true,
+            "host_id": 35,
+            "host_name": "hqsipmon"
+          },
+          "appearance": {
+            "enable": true,
+            "font_size": "19"
+          },
+          "labelProps": {
+            "enable": true
+          },
+          "status": {
+            "status": []
+          },
+          "labelData": {
+            "enabled": true,
+            "value": "Custom Label",
+            "custom": false
+          },
+          "action": {
+            "url": null
+          },
+          "icon": null,
+          "locked": false
+        },
+        "style": {
+          "zIndex": 1000
+        },
+        "be_data": null,
+        "positionAbsolute": {
+          "x": 453.0157366011724,
+          "y": -186.7217728406804
+        },
+        "selected": false,
+        "dragging": false,
+        "other_be_data": {
+          "services": []
+        }
+      },
+      {
+        "width": 300,
+        "height": 170,
+        "id": "1734071115162-bt1vgdgaab4",
+        "type": "metrictable",
+        "position": {
+          "x": 451.2999725341797,
+          "y": -114.74002532958986
+        },
+        "customData": {
+          "rotation": 0
+        },
+        "data": {
+          "label": "metrictable",
+          "id": "1734071115162-bt1vgdgaab4",
+          "index": 9,
+          "general": {
+            "service_id": 417,
+            "service_description": "cpu",
+            "host_id": 36,
+            "host_name": "hqsipmon_1",
+            "enable": true,
+            "show_all_metrics": true,
+            "selected_metrics": []
+          },
+          "appearance": {
+            "viewType": null,
+            "iconSet": null,
+            "iconSize": null,
+            "enable": false
+          },
+          "labelProps": {
+            "enable": true
+          },
+          "status": {
+            "status": []
+          },
+          "labelData": {
+            "enabled": true,
+            "value": "Custom Label",
+            "custom": false
+          },
+          "action": {
+            "url": null
+          },
+          "icon": null,
+          "locked": false
+        },
+        "style": {
+          "zIndex": 1000
+        },
+        "be_data": null,
+        "other_be_data": {
+          "services": []
+        },
+        "selected": true,
+        "positionAbsolute": {
+          "x": 451.2999725341797,
+          "y": -114.74002532958986
+        },
+        "dragging": false,
+        "resizing": false
+      },
+      {
+        "width": 23,
+        "height": 23,
+        "id": "1734071344209-1p4vogxeu5r",
+        "type": "map",
+        "position": {
+          "x": 212.2999725341797,
+          "y": -74.77180348708316
+        },
+        "customData": {
+          "rotation": 0
+        },
+        "data": {
+          "label": "map",
+          "id": "1734071344209-1p4vogxeu5r",
+          "index": 10,
+          "general": {
+            "map_name": "ACT-TEST",
+            "enable": true,
+            "map_id": "ACT-TEST_1734067357979"
+          },
+          "appearance": {
+            "viewType": null,
+            "iconSet": "dashboard_asa_5500_ok.png",
+            "iconSize": null,
+            "enable": true,
+            "iconDir": "images"
+          },
+          "labelProps": {
+            "enable": true
+          },
+          "status": {
+            "status": []
+          },
+          "labelData": {
+            "enabled": true,
+            "value": "",
+            "custom": false
+          },
+          "action": {
+            "url": null
+          },
+          "icon": null,
+          "locked": false
+        },
+        "style": {
+          "zIndex": 1000,
+          "width": 23,
+          "height": 23
+        },
+        "be_data": null,
+        "selected": false,
+        "dragging": false,
+        "positionAbsolute": {
+          "x": 212.2999725341797,
+          "y": -74.77180348708316
+        },
+        "resizing": false,
+        "other_be_data": {
+          "services": []
+        }
+      },
+      {
+        "width": 10,
+        "height": 10,
+        "id": "1734071396418-0iebw0l7h4f",
+        "type": "uplink",
+        "position": {
+          "x": 57.799972534179744,
+          "y": -12.771803487083162
+        },
+        "customData": {
+          "rotation": 0
+        },
+        "data": {
+          "label": "uplink",
+          "id": "1734071396418-95ddc4zu96v",
+          "index": 11,
+          "general": {
+            "label": ""
+          },
+          "appearance": {
+            "viewType": null,
+            "iconSet": null,
+            "iconSize": null
+          },
+          "labelProps": {
+            "enable": true
+          },
+          "status": {
+            "status": []
+          },
+          "labelData": {
+            "enabled": true,
+            "value": "Custom Label",
+            "custom": false
+          },
+          "action": {
+            "url": null
+          },
+          "icon": null,
+          "locked": false
+        },
+        "style": {
+          "zIndex": 1000
+        },
+        "be_data": null,
+        "other_be_data": {
+          "services": []
+        },
+        "positionAbsolute": {
+          "x": 57.799972534179744,
+          "y": -12.771803487083162
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "width": 10,
+        "height": 10,
+        "id": "1734071396418-jgy1jrkrxz",
+        "type": "uplink",
+        "position": {
+          "x": 142.29997253417974,
+          "y": -53.77180348708316
+        },
+        "customData": {
+          "rotation": 0
+        },
+        "data": {
+          "label": "uplink",
+          "id": "1734071396418-95ddc4zu96v",
+          "index": 12,
+          "general": {
+            "label": ""
+          },
+          "appearance": {
+            "viewType": null,
+            "iconSet": null,
+            "iconSize": null
+          },
+          "labelProps": {
+            "enable": true
+          },
+          "status": {
+            "status": []
+          },
+          "labelData": {
+            "enabled": true,
+            "value": "Custom Label",
+            "custom": false
+          },
+          "action": {
+            "url": null
+          },
+          "icon": null,
+          "locked": false
+        },
+        "style": {
+          "zIndex": 1000
+        },
+        "be_data": null,
+        "other_be_data": {
+          "services": []
+        },
+        "positionAbsolute": {
+          "x": 142.29997253417974,
+          "y": -53.77180348708316
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "width": 10,
+        "height": 10,
+        "id": "1734071398129-yemfv4qyj7",
+        "type": "updownlink",
+        "position": {
+          "x": 150.7999725341797,
+          "y": 61.728196512916824
+        },
+        "customData": {
+          "rotation": 0
+        },
+        "data": {
+          "label": "updownlink",
+          "id": "1734071398129-m3gmx9wu8aa",
+          "index": 13,
+          "general": {
+            "label": ""
+          },
+          "appearance": {
+            "viewType": null,
+            "iconSet": null,
+            "iconSize": null
+          },
+          "labelProps": {
+            "enable": true
+          },
+          "status": {
+            "status": []
+          },
+          "labelData": {
+            "enabled": true,
+            "value": "Custom Label",
+            "custom": false
+          },
+          "action": {
+            "url": null
+          },
+          "icon": null,
+          "locked": false
+        },
+        "style": {
+          "zIndex": 1000
+        },
+        "be_data": null,
+        "other_be_data": {
+          "services": []
+        },
+        "selected": false,
+        "positionAbsolute": {
+          "x": 150.7999725341797,
+          "y": 61.728196512916824
+        },
+        "dragging": false
+      },
+      {
+        "width": 10,
+        "height": 10,
+        "id": "1734071398129-fs56w4t4qpj",
+        "type": "updownlink",
+        "position": {
+          "x": 152.7999725341797,
+          "y": 5.728196512916838
+        },
+        "customData": {
+          "rotation": 0
+        },
+        "data": {
+          "label": "updownlink",
+          "id": "1734071398129-m3gmx9wu8aa",
+          "index": 14,
+          "general": {
+            "label": ""
+          },
+          "appearance": {
+            "viewType": null,
+            "iconSet": null,
+            "iconSize": null
+          },
+          "labelProps": {
+            "enable": true
+          },
+          "status": {
+            "status": []
+          },
+          "labelData": {
+            "enabled": true,
+            "value": "Custom Label",
+            "custom": false
+          },
+          "action": {
+            "url": null
+          },
+          "icon": null,
+          "locked": false
+        },
+        "style": {
+          "zIndex": 1000
+        },
+        "be_data": null,
+        "other_be_data": {
+          "services": []
+        },
+        "selected": false,
+        "positionAbsolute": {
+          "x": 152.7999725341797,
+          "y": 5.728196512916838
+        },
+        "dragging": false
+      },
+      {
+        "width": 10,
+        "height": 10,
+        "id": "1734071398129-nphist0vmak",
+        "type": "updownlink",
+        "position": {
+          "x": 154.7999725341797,
+          "y": -36.27180348708316
+        },
+        "customData": {
+          "rotation": 0
+        },
+        "data": {
+          "label": "updownlink",
+          "id": "1734071398129-m3gmx9wu8aa",
+          "index": 15,
+          "general": {
+            "label": ""
+          },
+          "appearance": {
+            "viewType": null,
+            "iconSet": null,
+            "iconSize": null
+          },
+          "labelProps": {
+            "enable": true
+          },
+          "status": {
+            "status": []
+          },
+          "labelData": {
+            "enabled": true,
+            "value": "Custom Label",
+            "custom": false
+          },
+          "action": {
+            "url": null
+          },
+          "icon": null,
+          "locked": false
+        },
+        "style": {
+          "zIndex": 1000
+        },
+        "be_data": null,
+        "other_be_data": {
+          "services": []
+        },
+        "selected": false,
+        "positionAbsolute": {
+          "x": 154.7999725341797,
+          "y": -36.27180348708316
+        },
+        "dragging": false
+      },
+      {
+        "width": 25,
+        "height": 25,
+        "id": "1734071534592-oypagojs51e",
+        "type": "host",
+        "position": {
+          "x": 43.052696467782255,
+          "y": -19.65739212689266
+        },
+        "customData": {
+          "rotation": 0
+        },
+        "data": {
+          "label": "host",
+          "id": "1734071534592-oypagojs51e",
+          "index": 16,
+          "general": {
+            "host_name": "hqsipmon",
+            "enable": true,
+            "host_id": 35
+          },
+          "appearance": {
+            "viewType": null,
+            "iconSet": "dashboard_cisco_nexus_1000_ok.png",
+            "iconSize": null,
+            "enable": true,
+            "iconDir": "images"
+          },
+          "labelProps": {
+            "enable": true
+          },
+          "status": {
+            "status": []
+          },
+          "labelData": {
+            "enabled": true,
+            "value": "hqsipmon",
+            "custom": false
+          },
+          "action": {
+            "url": null
+          },
+          "icon": null,
+          "locked": false
+        },
+        "style": {
+          "zIndex": 1000,
+          "width": 25,
+          "height": 25
+        },
+        "be_data": null,
+        "selected": false,
+        "positionAbsolute": {
+          "x": 43.052696467782255,
+          "y": -19.65739212689266
+        },
+        "dragging": false,
+        "resizing": false,
+        "other_be_data": {
+          "services": []
+        }
+      },
+      {
+        "width": 27,
+        "height": 27,
+        "id": "1734071687639-47ka9uuym0d",
+        "type": "host",
+        "position": {
+          "x": -16.282888610710188,
+          "y": -143.15739212689266
+        },
+        "customData": {
+          "rotation": 0
+        },
+        "data": {
+          "label": "host",
+          "id": "1734071687639-47ka9uuym0d",
+          "index": 17,
+          "general": {
+            "host_name": "hqsipmon",
+            "enable": true,
+            "host_id": 35
+          },
+          "appearance": {
+            "viewType": null,
+            "iconSet": "building3d1_ok.png",
+            "iconSize": null,
+            "enable": true,
+            "iconDir": "images"
+          },
+          "labelProps": {
+            "enable": true
+          },
+          "status": {
+            "status": []
+          },
+          "labelData": {
+            "enabled": true,
+            "value": "hqsipmon",
+            "custom": false
+          },
+          "action": {
+            "url": null
+          },
+          "icon": null,
+          "locked": false
+        },
+        "style": {
+          "zIndex": 1000,
+          "width": 27,
+          "height": 27
+        },
+        "be_data": null,
+        "selected": false,
+        "positionAbsolute": {
+          "x": -16.282888610710188,
+          "y": -143.15739212689266
+        },
+        "dragging": false,
+        "resizing": false,
+        "other_be_data": {
+          "services": []
+        }
+      },
+      {
+        "width": 25,
+        "height": 25,
+        "id": "1734071705512-jfoxw41jjk",
+        "type": "host",
+        "position": {
+          "x": 54.94479978084695,
+          "y": -262.66245303062703
+        },
+        "customData": {
+          "rotation": 0
+        },
+        "data": {
+          "label": "host",
+          "id": "1734071705512-jfoxw41jjk",
+          "index": 18,
+          "general": {
+            "host_name": "hqsipmon",
+            "enable": true,
+            "host_id": 35
+          },
+          "appearance": {
+            "viewType": null,
+            "iconSet": "dashboard_cisco_nexus_1000_ok.png",
+            "iconSize": null,
+            "enable": true,
+            "iconDir": "images"
+          },
+          "labelProps": {
+            "enable": true
+          },
+          "status": {
+            "status": []
+          },
+          "labelData": {
+            "enabled": true,
+            "value": "hqsipmon",
+            "custom": false
+          },
+          "action": {
+            "url": null
+          },
+          "icon": null,
+          "locked": false
+        },
+        "style": {
+          "zIndex": 1000,
+          "width": 25,
+          "height": 25
+        },
+        "be_data": null,
+        "selected": false,
+        "positionAbsolute": {
+          "x": 54.94479978084695,
+          "y": -262.66245303062703
+        },
+        "dragging": false,
+        "resizing": false,
+        "other_be_data": {
+          "services": []
+        }
+      },
+      {
+        "width": 10,
+        "height": 10,
+        "id": "1734072015121-t3oadax4f9n",
+        "type": "updownlink",
+        "position": {
+          "x": 70.85126615088342,
+          "y": -251.52121625277175
+        },
+        "customData": {
+          "rotation": 0
+        },
+        "data": {
+          "label": "updownlink",
+          "id": "1734072015121-7felju6kozt",
+          "index": 19,
+          "general": {
+            "label": ""
+          },
+          "appearance": {
+            "viewType": null,
+            "iconSet": null,
+            "iconSize": null
+          },
+          "labelProps": {
+            "enable": true
+          },
+          "status": {
+            "status": []
+          },
+          "labelData": {
+            "enabled": true,
+            "value": "Custom Label",
+            "custom": false
+          },
+          "action": {
+            "url": null
+          },
+          "icon": null,
+          "locked": false
+        },
+        "style": {
+          "zIndex": 1000
+        },
+        "be_data": null,
+        "other_be_data": {
+          "services": []
+        },
+        "selected": false,
+        "positionAbsolute": {
+          "x": 70.85126615088342,
+          "y": -251.52121625277175
+        },
+        "dragging": false
+      },
+      {
+        "width": 10,
+        "height": 10,
+        "id": "1734072015121-o7j50cndqxh",
+        "type": "updownlink",
+        "position": {
+          "x": 152.65715425202,
+          "y": -251.54053495098574
+        },
+        "customData": {
+          "rotation": 0
+        },
+        "data": {
+          "label": "updownlink",
+          "id": "1734072015121-7felju6kozt",
+          "index": 20,
+          "general": {
+            "label": ""
+          },
+          "appearance": {
+            "viewType": null,
+            "iconSet": null,
+            "iconSize": null
+          },
+          "labelProps": {
+            "enable": true
+          },
+          "status": {
+            "status": []
+          },
+          "labelData": {
+            "enabled": true,
+            "value": "Custom Label",
+            "custom": false
+          },
+          "action": {
+            "url": null
+          },
+          "icon": null,
+          "locked": false
+        },
+        "style": {
+          "zIndex": 1000
+        },
+        "be_data": null,
+        "other_be_data": {
+          "services": []
+        },
+        "positionAbsolute": {
+          "x": 152.65715425202,
+          "y": -251.54053495098574
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "width": 10,
+        "height": 10,
+        "id": "1734072015121-0i3z5cjbqkxa",
+        "type": "updownlink",
+        "position": {
+          "x": 149.9502539701366,
+          "y": -71.62940096277018
+        },
+        "customData": {
+          "rotation": 0
+        },
+        "data": {
+          "label": "updownlink",
+          "id": "1734072015121-7felju6kozt",
+          "index": 21,
+          "general": {
+            "label": ""
+          },
+          "appearance": {
+            "viewType": null,
+            "iconSet": null,
+            "iconSize": null
+          },
+          "labelProps": {
+            "enable": true
+          },
+          "status": {
+            "status": []
+          },
+          "labelData": {
+            "enabled": true,
+            "value": "Custom Label",
+            "custom": false
+          },
+          "action": {
+            "url": null
+          },
+          "icon": null,
+          "locked": false
+        },
+        "style": {
+          "zIndex": 1000
+        },
+        "be_data": null,
+        "other_be_data": {
+          "services": []
+        },
+        "selected": false,
+        "positionAbsolute": {
+          "x": 149.9502539701366,
+          "y": -71.62940096277018
+        },
+        "dragging": false
+      }
+    ],
+    "edges": [
+      {
+        "source": "1734070635010-b86tjawadkj",
+        "sourceHandle": "1734070635010-b86tjawadkj.right2",
+        "target": "1734071037399-4h9itl88tq6",
+        "targetHandle": "1734071037399-4h9itl88tq6.right2",
+        "isConnectable": true,
+        "isDraggable": true,
+        "type": "ToEdge",
+        "be_data": null,
+        "index": 1,
+        "locked": false,
+        "customTwoWay": false,
+        "otherEdge": null,
+        "animated": false,
+        "dataFlowAnimated": false,
+        "data": {
+          "appearance": {
+            "viewType": {
+              "label": "To (-->)",
+              "value": "ToEdge"
+            },
+            "defaultAnimated": false,
+            "dataFlowAnimated": true,
+            "strokeWidth": 3,
+            "interfaceLabelPos": {
+              "inx": 0,
+              "iny": 0,
+              "outx": 0,
+              "outy": 0
+            },
+            "customInterfaceLabelPos": false,
+            "displayInOutTraffic": true,
+            "displayInOutTrafficPrecentage": false,
+            "displayOnlyTrafficPercentage": false,
+            "labelFontSize": 8
+          },
+          "general": {
+            "type": "service",
+            "params": null,
+            "host_name": "HQSIPMON",
+            "host_id": 15,
+            "x": null,
+            "y": null,
+            "service_description": "Connection-Time",
+            "service_id": 124
+          },
+          "status": {
+            "status": []
+          }
+        },
+        "id": "reactflow__edge-1734070635010-b86tjawadkj1734070635010-b86tjawadkj.right2-1734071037399-4h9itl88tq61734071037399-4h9itl88tq6.right2",
+        "other_be_data": {
+          "services": []
+        }
+      },
+      {
+        "source": "1734070635010-b86tjawadkj",
+        "sourceHandle": "1734070635010-b86tjawadkj.right2",
+        "target": "1734071017975-82i7v0ajhl",
+        "targetHandle": "1734071017975-82i7v0ajhl.right2",
+        "isConnectable": true,
+        "isDraggable": true,
+        "type": "TwoWayEdge",
+        "be_data": null,
+        "index": 2,
+        "locked": false,
+        "customTwoWay": false,
+        "otherEdge": null,
+        "animated": false,
+        "dataFlowAnimated": false,
+        "data": {
+          "appearance": {
+            "viewType": {
+              "label": "Two Way (--><--)",
+              "value": "TwoWayEdge"
+            },
+            "defaultAnimated": false,
+            "dataFlowAnimated": true,
+            "strokeWidth": 3,
+            "interfaceLabelPos": {
+              "inx": 0,
+              "iny": 0,
+              "outx": 0,
+              "outy": 0
+            },
+            "customInterfaceLabelPos": false,
+            "displayInOutTraffic": true,
+            "displayInOutTrafficPrecentage": false,
+            "displayOnlyTrafficPercentage": false,
+            "labelFontSize": 8
+          },
+          "general": {
+            "type": "service",
+            "params": null,
+            "service_description": "Connection-Time",
+            "service_id": 124,
+            "host_id": 15,
+            "host_name": "HQSIPMON",
+            "x": null,
+            "y": null
+          },
+          "status": {
+            "status": []
+          }
+        },
+        "id": "reactflow__edge-1734070635010-b86tjawadkj1734070635010-b86tjawadkj.right2-1734071017975-82i7v0ajhl1734071017975-82i7v0ajhl.right2",
+        "other_be_data": {
+          "services": []
+        }
+      },
+      {
+        "source": "1734071396418-0iebw0l7h4f",
+        "target": "1734071396418-jgy1jrkrxz",
+        "type": "ToEdge",
+        "be_data": null,
+        "isConnectable": false,
+        "isValidConnection": false,
+        "isConnectableStart": false,
+        "customLink": true,
+        "index": 3,
+        "locked": false,
+        "data": {
+          "appearance": {
+            "viewType": null,
+            "defaultAnimated": false,
+            "dataFlowAnimated": true,
+            "strokeWidth": 3,
+            "interfaceLabelPos": {
+              "inx": 0,
+              "iny": 0,
+              "outx": 0,
+              "outy": 0
+            },
+            "customInterfaceLabelPos": false,
+            "displayInOutTraffic": true,
+            "displayInOutTrafficPrecentage": false,
+            "displayOnlyTrafficPercentage": false,
+            "labelFontSize": 8
+          },
+          "general": {
+            "type": "host",
+            "params": null,
+            "host_name": "HQSIPMON",
+            "host_id": 15,
+            "x": null,
+            "y": null
+          },
+          "status": {
+            "status": []
+          }
+        },
+        "id": "reactflow__edge-1734071396418-2xkznmrxi7m",
+        "selected": false,
+        "other_be_data": {
+          "services": []
+        }
+      },
+      {
+        "source": "1734071398129-yemfv4qyj7",
+        "target": "1734071398129-fs56w4t4qpj",
+        "type": "ToEdge",
+        "be_data": null,
+        "isConnectable": false,
+        "isValidConnection": false,
+        "isConnectableStart": false,
+        "customLink": true,
+        "index": 4,
+        "locked": false,
+        "data": {
+          "appearance": {
+            "viewType": null,
+            "defaultAnimated": false,
+            "dataFlowAnimated": true,
+            "strokeWidth": "3",
+            "interfaceLabelPos": {
+              "inx": 0,
+              "iny": 0,
+              "outx": 0,
+              "outy": 0
+            },
+            "customInterfaceLabelPos": false,
+            "displayInOutTraffic": true,
+            "displayInOutTrafficPrecentage": false,
+            "displayOnlyTrafficPercentage": false,
+            "labelFontSize": "10"
+          },
+          "general": {
+            "type": "host",
+            "params": null,
+            "host_name": "HQSIPMON",
+            "host_id": 15,
+            "x": null,
+            "y": null
+          },
+          "status": {
+            "status": []
+          }
+        },
+        "id": "reactflow__edge-1734071398129-6z3vfljlwes",
+        "otherEdge": "reactflow__edge-1734071398129-uktl5i9bb9q",
+        "customTwoWay": true,
+        "selected": false,
+        "other_be_data": {
+          "services": []
+        }
+      },
+      {
+        "source": "1734071398129-fs56w4t4qpj",
+        "target": "1734071398129-nphist0vmak",
+        "type": "FromEdge",
+        "be_data": null,
+        "isConnectable": false,
+        "isValidConnection": false,
+        "isConnectableStart": false,
+        "customLink": true,
+        "index": 5,
+        "locked": false,
+        "data": {
+          "appearance": {
+            "viewType": null,
+            "defaultAnimated": false,
+            "dataFlowAnimated": true,
+            "strokeWidth": "3",
+            "interfaceLabelPos": {
+              "inx": 0,
+              "iny": 0,
+              "outx": 0,
+              "outy": 0
+            },
+            "customInterfaceLabelPos": false,
+            "displayInOutTraffic": true,
+            "displayInOutTrafficPrecentage": false,
+            "displayOnlyTrafficPercentage": false,
+            "labelFontSize": "10"
+          },
+          "general": {
+            "type": "host",
+            "params": null,
+            "host_name": "HQSIPMON",
+            "host_id": 15,
+            "x": null,
+            "y": null
+          },
+          "status": {
+            "status": []
+          }
+        },
+        "id": "reactflow__edge-1734071398129-uktl5i9bb9q",
+        "otherEdge": "reactflow__edge-1734071398129-6z3vfljlwes",
+        "customTwoWay": true,
+        "interfaceLabelPos": {
+          "inx": 0,
+          "iny": 0,
+          "outx": 0,
+          "outy": 0
+        },
+        "other_be_data": {
+          "services": []
+        }
+      },
+      {
+        "source": "1734071687639-47ka9uuym0d",
+        "sourceHandle": "1734071687639-47ka9uuym0d.right2",
+        "target": "1734070633032-j9v4b6bqr19",
+        "targetHandle": "1734070633032-j9v4b6bqr19.right2",
+        "isConnectable": true,
+        "isDraggable": true,
+        "type": "TwoWayEdge",
+        "be_data": null,
+        "index": 6,
+        "locked": false,
+        "customTwoWay": false,
+        "otherEdge": null,
+        "animated": false,
+        "dataFlowAnimated": false,
+        "data": {
+          "appearance": {
+            "viewType": {
+              "label": "Two Way (--><--)",
+              "value": "TwoWayEdge"
+            },
+            "defaultAnimated": false,
+            "dataFlowAnimated": true,
+            "strokeWidth": 3,
+            "interfaceLabelPos": {
+              "inx": 0,
+              "iny": 0,
+              "outx": 0,
+              "outy": 0
+            },
+            "customInterfaceLabelPos": false,
+            "displayInOutTraffic": true,
+            "displayInOutTrafficPrecentage": false,
+            "displayOnlyTrafficPercentage": false,
+            "labelFontSize": 8
+          },
+          "general": {
+            "type": "service",
+            "params": null,
+            "service_description": "Cpu",
+            "service_id": 116,
+            "host_id": 15,
+            "host_name": "HQSIPMON",
+            "x": null,
+            "y": null
+          },
+          "status": {
+            "status": []
+          }
+        },
+        "id": "reactflow__edge-1734071687639-47ka9uuym0d1734071687639-47ka9uuym0d.right2-1734070633032-j9v4b6bqr191734070633032-j9v4b6bqr19.right2",
+        "other_be_data": {
+          "services": []
+        }
+      },
+      {
+        "source": "1734072015121-t3oadax4f9n",
+        "target": "1734072015121-o7j50cndqxh",
+        "type": "ToEdge",
+        "be_data": null,
+        "isConnectable": false,
+        "isValidConnection": false,
+        "isConnectableStart": false,
+        "customLink": true,
+        "index": 7,
+        "locked": false,
+        "data": {
+          "appearance": {
+            "viewType": null,
+            "defaultAnimated": false,
+            "dataFlowAnimated": true,
+            "strokeWidth": 3,
+            "interfaceLabelPos": {
+              "inx": 0,
+              "iny": 0,
+              "outx": 0,
+              "outy": 0
+            },
+            "customInterfaceLabelPos": false,
+            "displayInOutTraffic": true,
+            "displayInOutTrafficPrecentage": false,
+            "displayOnlyTrafficPercentage": false,
+            "labelFontSize": 8
+          },
+          "general": {
+            "type": "host",
+            "params": null,
+            "service_description": null,
+            "service_id": null,
+            "host_id": 15,
+            "host_name": "HQSIPMON",
+            "x": null,
+            "y": null
+          },
+          "status": {
+            "status": []
+          }
+        },
+        "id": "reactflow__edge-1734072015121-5fbc7d4jdti",
+        "otherEdge": "reactflow__edge-1734072015121-dys9sgjzq3q",
+        "customTwoWay": true,
+        "other_be_data": {
+          "services": []
+        }
+      },
+      {
+        "source": "1734072015121-o7j50cndqxh",
+        "target": "1734072015121-0i3z5cjbqkxa",
+        "type": "FromEdge",
+        "be_data": null,
+        "isConnectable": false,
+        "isValidConnection": false,
+        "isConnectableStart": false,
+        "customLink": true,
+        "index": 8,
+        "locked": false,
+        "data": {
+          "appearance": {
+            "viewType": null,
+            "defaultAnimated": false,
+            "dataFlowAnimated": true,
+            "strokeWidth": 3,
+            "interfaceLabelPos": {
+              "inx": 0,
+              "iny": 0,
+              "outx": 0,
+              "outy": 0
+            },
+            "customInterfaceLabelPos": false,
+            "displayInOutTraffic": true,
+            "displayInOutTrafficPrecentage": false,
+            "displayOnlyTrafficPercentage": false,
+            "labelFontSize": 8
+          },
+          "general": {
+            "type": "host",
+            "params": null,
+            "service_description": null,
+            "service_id": null,
+            "host_id": 15,
+            "host_name": "HQSIPMON",
+            "x": null,
+            "y": null
+          },
+          "status": {
+            "status": []
+          }
+        },
+        "id": "reactflow__edge-1734072015121-dys9sgjzq3q",
+        "otherEdge": "reactflow__edge-1734072015121-5fbc7d4jdti",
+        "customTwoWay": true,
+        "interfaceLabelPos": {
+          "inx": 0,
+          "iny": 0,
+          "outx": 0,
+          "outy": 0
+        },
+        "other_be_data": {
+          "services": []
+        }
+      }
+    ],
+    "processed_data": {
+      "nodes": {
+        "host": [
+          {
+            "index": 5,
+            "object": "nodes",
+            "host_name": "hqsipmon",
+            "host_id": 35
+          },
+          {
+            "index": 16,
+            "object": "nodes",
+            "host_name": "hqsipmon",
+            "host_id": 35
+          },
+          {
+            "index": 17,
+            "object": "nodes",
+            "host_name": "hqsipmon",
+            "host_id": 35
+          },
+          {
+            "index": 18,
+            "object": "nodes",
+            "host_name": "hqsipmon",
+            "host_id": 35
+          }
+        ],
+        "service": [
+          {
+            "index": 6,
+            "object": "nodes",
+            "host_name": "hqsipmon",
+            "host_id": 35,
+            "service_description": "cpu",
+            "service_id": 379
+          },
+          {
+            "index": 7,
+            "object": "nodes",
+            "host_name": "hqsipmon",
+            "host_id": 35,
+            "service_description": "connection-time",
+            "service_id": 362
+          }
+        ],
+        "hostgroup": [
+          {
+            "index": 3,
+            "object": "nodes",
+            "group_name": "Test-ACT-Host-Group",
+            "group_id": "1",
+            "hosts": []
+          }
+        ],
+        "servicegroup": [
+          {
+            "index": 4,
+            "object": "nodes",
+            "group_name": "Test-ACT-Service-Group",
+            "group_id": "1",
+            "services": []
+          }
+        ],
+        "map": [
+          {
+            "index": 10,
+            "object": "nodes",
+            "map_id": "ACT-TEST_1734067357979",
+            "map_name": "ACT-TEST"
+          }
+        ],
+        "metric": [
+          {
+            "index": 8,
+            "object": "nodes",
+            "metric_id": 587
+          }
+        ]
+      },
+      "edges": {
+        "host": [
+          {
+            "index": 3,
+            "object": "edges",
+            "host_name": "HQSIPMON",
+            "host_id": 15
+          },
+          {
+            "index": 4,
+            "object": "edges",
+            "host_name": "HQSIPMON",
+            "host_id": 15
+          },
+          {
+            "index": 5,
+            "object": "edges",
+            "host_name": "HQSIPMON",
+            "host_id": 15
+          },
+          {
+            "index": 7,
+            "object": "edges",
+            "host_name": "HQSIPMON",
+            "host_id": 15
+          },
+          {
+            "index": 8,
+            "object": "edges",
+            "host_name": "HQSIPMON",
+            "host_id": 15
+          }
+        ],
+        "service": [
+          {
+            "index": 1,
+            "object": "edges",
+            "host_name": "HQSIPMON",
+            "host_id": 15,
+            "service_description": "Connection-Time",
+            "service_id": 124
+          },
+          {
+            "index": 2,
+            "object": "edges",
+            "host_name": "HQSIPMON",
+            "host_id": 15,
+            "service_description": "Connection-Time",
+            "service_id": 124
+          },
+          {
+            "index": 6,
+            "object": "edges",
+            "host_name": "HQSIPMON",
+            "host_id": 15,
+            "service_description": "Cpu",
+            "service_id": 116
+          }
+        ],
+        "hostgroup": [],
+        "servicegroup": [],
+        "map": [],
+        "metric": []
+      },
+      "hosts": [
+        {
+          "host_name": "hqsipmon",
+          "host_id": 35
+        },
+        {
+          "host_name": "HQSIPMON",
+          "host_id": 15
+        }
+      ],
+      "services": [
+        {
+          "host_name": "hqsipmon",
+          "host_id": 35,
+          "service_id": 378,
+          "service_description": "arp"
+        },
+        {
+          "host_name": "hqsipmon",
+          "host_id": 35,
+          "service_id": 360,
+          "service_description": "backup"
+        },
+        {
+          "host_name": "hqsipmon",
+          "host_id": 35,
+          "service_id": 362,
+          "service_description": "connection-time"
+        },
+        {
+          "host_name": "hqsipmon",
+          "host_id": 35,
+          "service_id": 379,
+          "service_description": "cpu"
+        },
+        {
+          "host_name": "hqsipmon",
+          "host_id": 35,
+          "service_id": 380,
+          "service_description": "cpu-detailed"
+        },
+        {
+          "host_name": "hqsipmon",
+          "host_id": 35,
+          "service_id": 363,
+          "service_description": "databases-size"
+        },
+        {
+          "host_name": "hqsipmon",
+          "host_id": 35,
+          "service_id": 382,
+          "service_description": "diskio"
+        },
+        {
+          "host_name": "hqsipmon",
+          "host_id": 35,
+          "service_id": 364,
+          "service_description": "innodb-bufferpool-hitrate"
+        },
+        {
+          "host_name": "hqsipmon",
+          "host_id": 35,
+          "service_id": 384,
+          "service_description": "interfaces"
+        },
+        {
+          "host_name": "hqsipmon",
+          "host_id": 35,
+          "service_id": 385,
+          "service_description": "list-diskio"
+        },
+        {
+          "host_name": "hqsipmon",
+          "host_id": 35,
+          "service_id": 387,
+          "service_description": "list-interfaces"
+        },
+        {
+          "host_name": "hqsipmon",
+          "host_id": 35,
+          "service_id": 388,
+          "service_description": "list-processes"
+        },
+        {
+          "host_name": "hqsipmon",
+          "host_id": 35,
+          "service_id": 389,
+          "service_description": "list-storages"
+        },
+        {
+          "host_name": "hqsipmon",
+          "host_id": 35,
+          "service_id": 390,
+          "service_description": "load"
+        },
+        {
+          "host_name": "hqsipmon",
+          "host_id": 35,
+          "service_id": 365,
+          "service_description": "long-queries"
+        },
+        {
+          "host_name": "hqsipmon",
+          "host_id": 35,
+          "service_id": 391,
+          "service_description": "memory"
+        },
+        {
+          "host_name": "hqsipmon",
+          "host_id": 35,
+          "service_id": 366,
+          "service_description": "myisam-keycache-hitrate"
+        },
+        {
+          "host_name": "hqsipmon",
+          "host_id": 35,
+          "service_id": 367,
+          "service_description": "open-files"
+        },
+        {
+          "host_name": "hqsipmon",
+          "host_id": 35,
+          "service_id": 368,
+          "service_description": "open-tables"
+        },
+        {
+          "host_name": "hqsipmon",
+          "host_id": 35,
+          "service_id": 369,
+          "service_description": "password-expiration"
+        },
+        {
+          "host_name": "hqsipmon",
+          "host_id": 35,
+          "service_id": 392,
+          "service_description": "processcount"
+        },
+        {
+          "host_name": "hqsipmon",
+          "host_id": 35,
+          "service_id": 370,
+          "service_description": "qcache-hitrate"
+        },
+        {
+          "host_name": "hqsipmon",
+          "host_id": 35,
+          "service_id": 371,
+          "service_description": "queries"
+        },
+        {
+          "host_name": "hqsipmon",
+          "host_id": 35,
+          "service_id": 373,
+          "service_description": "slow-queries"
+        },
+        {
+          "host_name": "hqsipmon",
+          "host_id": 35,
+          "service_id": 393,
+          "service_description": "storage"
+        },
+        {
+          "host_name": "hqsipmon",
+          "host_id": 35,
+          "service_id": 394,
+          "service_description": "swap"
+        },
+        {
+          "host_name": "hqsipmon",
+          "host_id": 35,
+          "service_id": 395,
+          "service_description": "tcpcon"
+        },
+        {
+          "host_name": "hqsipmon",
+          "host_id": 35,
+          "service_id": 376,
+          "service_description": "threads-connected"
+        },
+        {
+          "host_name": "hqsipmon",
+          "host_id": 35,
+          "service_id": 396,
+          "service_description": "time"
+        },
+        {
+          "host_name": "hqsipmon",
+          "host_id": 35,
+          "service_id": 397,
+          "service_description": "udpcon"
+        },
+        {
+          "host_name": "hqsipmon",
+          "host_id": 35,
+          "service_id": 377,
+          "service_description": "uptime"
+        },
+        {
+          "host_name": "HQSIPMON",
+          "host_id": 15,
+          "service_description": "Connection-Time",
+          "service_id": 124
+        },
+        {
+          "host_name": "HQSIPMON",
+          "host_id": 15,
+          "service_description": "Cpu",
+          "service_id": 116
+        }
+      ],
+      "host_id_list": [
+        35,
+        15
+      ],
+      "service_id_list": [
+        378,
+        360,
+        362,
+        379,
+        380,
+        363,
+        382,
+        364,
+        384,
+        385,
+        387,
+        388,
+        389,
+        390,
+        365,
+        391,
+        366,
+        367,
+        368,
+        369,
+        392,
+        370,
+        371,
+        373,
+        393,
+        394,
+        395,
+        376,
+        396,
+        397,
+        377,
+        124,
+        116
+      ]
+    }
+  }
+}

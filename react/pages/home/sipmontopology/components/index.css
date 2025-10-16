@@ -1,0 +1,126 @@
+.react-flow__edge{
+    pointer-events: all !important;
+    cursor: pointer !important;
+}
+.centreon-jss6{
+    overflow-y: auto;
+}
+.react-flow__node{
+    cursor: pointer !important;
+}
+.card-item-ok {
+    transition: transform 0.3s ease-in-out;
+    box-shadow: 0 0 4px 2px #88b917;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    position: relative;
+}
+
+.card-item-warning {
+    transition: transform 0.3s ease-in-out;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    position: relative;
+}
+
+.card-item-critical {
+    transition: transform 0.3s ease-in-out;
+    box-shadow: 0 0 4px 2px #e00b3d;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    position: relative;
+}
+
+.card-item-unknown {
+    transition: transform 0.3s ease-in-out;
+    box-shadow: 0 0 4px 2px #bcbdc0;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    position: relative;
+}
+
+.card-item-ok:hover {
+    transform: scale(1.05);
+    cursor: pointer;
+}
+
+.card-item-warning:hover {
+    transform: scale(1.05);
+    cursor: pointer;
+}
+
+.card-item-critical:hover {
+    transform: scale(1.05);
+    cursor: pointer;
+}
+
+.card-item-unknown:hover {
+    transform: scale(1.05);
+    cursor: pointer;
+}
+
+.card-icon {
+    display: flex;
+    justify-content: end;
+    align-items: center;
+    padding-bottom: 10px;
+}
+
+.emoji {
+    font-size: 25px;
+}
+
+.marquee-label {
+    display: inline-block;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.initial-marquee {
+    transform: translateX(0%);
+    animation: marquee 10s linear;
+}
+
+@keyframes marquee {
+    0% {
+        transform: translate(0, 0);
+    }
+
+    100% {
+        transform: translate(-100%, 0);
+    }
+}
+
+.marquee-content {
+    display: inline-block;
+    position: relative;
+    animation: marqueeSecond 10s linear;
+}
+
+.marquee-content.animating {
+    animation: marqueeSecond 10s linear, infiniteAnimation 10s linear;
+}
+
+@keyframes marqueeSecond {
+    0% {
+        transform: translateX(0%);
+    }
+
+    100% {
+        transform: translateX(-100%);
+    }
+}
+
+@keyframes infiniteAnimation {
+    0% {
+        transform: translateX(130px);
+    }
+
+    100% {
+        transform: translateX(-100%);
+    }
+}

@@ -1,0 +1,106 @@
+{
+  "map": {
+    "id": "test_1744698172233",
+    "title": "test",
+    "state": 0,
+    "ignore_state": {
+      "host": [],
+      "service": [],
+      "hostgroup": [],
+      "servicegroup": [],
+      "map": [],
+      "metric": []
+    },
+    "state_type": "soft",
+    "contact": 1,
+    "label": "Contains 0 CRITICAL, 0 DOWN, 0 WARNING, 0 UNKNOWN.",
+    "nodes": [
+      {
+        "width": 50,
+        "height": 50,
+        "id": "1744698199893-st567toy36",
+        "type": "map",
+        "position": {
+          "x": 165.19998168945312,
+          "y": 105.19999694824219
+        },
+        "customData": {
+          "rotation": 0
+        },
+        "data": {
+          "label": "map",
+          "id": "1744698199893-st567toy36",
+          "index": 1,
+          "general": {
+            "map_name": null,
+            "enable": true,
+            "map_id": null
+          },
+          "appearance": {
+            "viewType": null,
+            "iconSet": null,
+            "iconSize": null,
+            "enable": true
+          },
+          "labelProps": {
+            "enable": true
+          },
+          "status": {
+            "status": []
+          },
+          "labelData": {
+            "enabled": true,
+            "value": "Custom Label",
+            "custom": false
+          },
+          "action": {
+            "url": null
+          },
+          "icon": null,
+          "locked": false
+        },
+        "style": {
+          "zIndex": 1000
+        },
+        "be_data": null,
+        "positionAbsolute": {
+          "x": 165.19998168945312,
+          "y": 105.19999694824219
+        },
+        "other_be_data": {
+          "services": []
+        }
+      }
+    ],
+    "edges": [],
+    "processed_data": {
+      "nodes": {
+        "host": [],
+        "service": [],
+        "hostgroup": [],
+        "servicegroup": [],
+        "map": [
+          {
+            "index": 1,
+            "object": "nodes",
+            "map_id": null,
+            "map_name": null
+          }
+        ],
+        "metric": []
+      },
+      "edges": {
+        "host": [],
+        "service": [],
+        "hostgroup": [],
+        "servicegroup": [],
+        "map": [],
+        "metric": []
+      },
+      "hosts": [],
+      "services": [],
+      "host_id_list": [],
+      "service_id_list": []
+    }
+  }
+}

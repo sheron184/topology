@@ -1,0 +1,401 @@
+{
+  "map": {
+    "id": "ACT-TEST_1734067357979",
+    "title": "ACT-TEST",
+    "state": 0,
+    "ignore_state": {
+      "host": [],
+      "service": [],
+      "hostgroup": [],
+      "servicegroup": [],
+      "map": [],
+      "metric": []
+    },
+    "state_type": "soft",
+    "contact": 1,
+    "label": "Contains 0 CRITICAL, 0 DOWN, 0 WARNING, 0 UNKNOWN.",
+    "nodes": [
+      {
+        "width": 35,
+        "height": 35,
+        "id": "1734067404414-vmi2g8oh9l",
+        "type": "host",
+        "position": {
+          "x": 362.1999816894531,
+          "y": 239.1999969482422
+        },
+        "customData": {
+          "rotation": 0
+        },
+        "data": {
+          "label": "host",
+          "id": "1734067404414-vmi2g8oh9l",
+          "index": 1,
+          "general": {
+            "host_name": "hqsipmon",
+            "enable": true,
+            "host_id": 35
+          },
+          "appearance": {
+            "viewType": null,
+            "iconSet": "building3_ok.png",
+            "iconSize": null,
+            "enable": true,
+            "iconDir": "images"
+          },
+          "labelProps": {
+            "enable": true
+          },
+          "status": {
+            "status": []
+          },
+          "labelData": {
+            "enabled": true,
+            "value": "hqsipmon",
+            "custom": false
+          },
+          "action": {
+            "url": null
+          },
+          "icon": null,
+          "locked": false
+        },
+        "style": {
+          "zIndex": 1000
+        },
+        "be_data": null,
+        "selected": false,
+        "dragging": false,
+        "positionAbsolute": {
+          "x": 362.1999816894531,
+          "y": 239.1999969482422
+        },
+        "other_be_data": {
+          "services": []
+        }
+      },
+      {
+        "width": 24,
+        "height": 15,
+        "id": "1734348523378-f6kj2bepr5",
+        "type": "metric",
+        "position": {
+          "x": 138.7999725341797,
+          "y": 219.79999542236328
+        },
+        "customData": {
+          "rotation": 0
+        },
+        "data": {
+          "label": "metric",
+          "id": "1734348523378-f6kj2bepr5",
+          "index": 2,
+          "general": {
+            "service_id": 379,
+            "service_description": "cpu",
+            "metric_id": 582,
+            "metric_name": "total_cpu_avg",
+            "enable": true,
+            "host_id": 35,
+            "host_name": "hqsipmon"
+          },
+          "appearance": {
+            "enable": true,
+            "font_size": 20
+          },
+          "labelProps": {
+            "enable": true
+          },
+          "status": {
+            "status": []
+          },
+          "labelData": {
+            "enabled": true,
+            "value": "Custom Label",
+            "custom": false
+          },
+          "action": {
+            "url": null
+          },
+          "icon": null,
+          "locked": false
+        },
+        "style": {
+          "zIndex": 1000
+        },
+        "be_data": null,
+        "other_be_data": {
+          "services": []
+        },
+        "selected": true,
+        "dragging": false,
+        "positionAbsolute": {
+          "x": 138.7999725341797,
+          "y": 219.79999542236328
+        }
+      }
+    ],
+    "edges": [],
+    "processed_data": {
+      "nodes": {
+        "host": [
+          {
+            "index": 1,
+            "object": "nodes",
+            "host_name": "hqsipmon",
+            "host_id": 35
+          }
+        ],
+        "service": [],
+        "hostgroup": [],
+        "servicegroup": [],
+        "map": [],
+        "metric": [
+          {
+            "index": 2,
+            "object": "nodes",
+            "metric_id": 582
+          }
+        ]
+      },
+      "edges": {
+        "host": [],
+        "service": [],
+        "hostgroup": [],
+        "servicegroup": [],
+        "map": [],
+        "metric": []
+      },
+      "hosts": [
+        {
+          "host_name": "hqsipmon",
+          "host_id": 35
+        }
+      ],
+      "services": [
+        {
+          "host_name": "hqsipmon",
+          "host_id": 35,
+          "service_id": 378,
+          "service_description": "arp"
+        },
+        {
+          "host_name": "hqsipmon",
+          "host_id": 35,
+          "service_id": 360,
+          "service_description": "backup"
+        },
+        {
+          "host_name": "hqsipmon",
+          "host_id": 35,
+          "service_id": 362,
+          "service_description": "connection-time"
+        },
+        {
+          "host_name": "hqsipmon",
+          "host_id": 35,
+          "service_id": 379,
+          "service_description": "cpu"
+        },
+        {
+          "host_name": "hqsipmon",
+          "host_id": 35,
+          "service_id": 380,
+          "service_description": "cpu-detailed"
+        },
+        {
+          "host_name": "hqsipmon",
+          "host_id": 35,
+          "service_id": 363,
+          "service_description": "databases-size"
+        },
+        {
+          "host_name": "hqsipmon",
+          "host_id": 35,
+          "service_id": 382,
+          "service_description": "diskio"
+        },
+        {
+          "host_name": "hqsipmon",
+          "host_id": 35,
+          "service_id": 364,
+          "service_description": "innodb-bufferpool-hitrate"
+        },
+        {
+          "host_name": "hqsipmon",
+          "host_id": 35,
+          "service_id": 384,
+          "service_description": "interfaces"
+        },
+        {
+          "host_name": "hqsipmon",
+          "host_id": 35,
+          "service_id": 385,
+          "service_description": "list-diskio"
+        },
+        {
+          "host_name": "hqsipmon",
+          "host_id": 35,
+          "service_id": 387,
+          "service_description": "list-interfaces"
+        },
+        {
+          "host_name": "hqsipmon",
+          "host_id": 35,
+          "service_id": 388,
+          "service_description": "list-processes"
+        },
+        {
+          "host_name": "hqsipmon",
+          "host_id": 35,
+          "service_id": 389,
+          "service_description": "list-storages"
+        },
+        {
+          "host_name": "hqsipmon",
+          "host_id": 35,
+          "service_id": 390,
+          "service_description": "load"
+        },
+        {
+          "host_name": "hqsipmon",
+          "host_id": 35,
+          "service_id": 365,
+          "service_description": "long-queries"
+        },
+        {
+          "host_name": "hqsipmon",
+          "host_id": 35,
+          "service_id": 391,
+          "service_description": "memory"
+        },
+        {
+          "host_name": "hqsipmon",
+          "host_id": 35,
+          "service_id": 366,
+          "service_description": "myisam-keycache-hitrate"
+        },
+        {
+          "host_name": "hqsipmon",
+          "host_id": 35,
+          "service_id": 367,
+          "service_description": "open-files"
+        },
+        {
+          "host_name": "hqsipmon",
+          "host_id": 35,
+          "service_id": 368,
+          "service_description": "open-tables"
+        },
+        {
+          "host_name": "hqsipmon",
+          "host_id": 35,
+          "service_id": 369,
+          "service_description": "password-expiration"
+        },
+        {
+          "host_name": "hqsipmon",
+          "host_id": 35,
+          "service_id": 392,
+          "service_description": "processcount"
+        },
+        {
+          "host_name": "hqsipmon",
+          "host_id": 35,
+          "service_id": 370,
+          "service_description": "qcache-hitrate"
+        },
+        {
+          "host_name": "hqsipmon",
+          "host_id": 35,
+          "service_id": 371,
+          "service_description": "queries"
+        },
+        {
+          "host_name": "hqsipmon",
+          "host_id": 35,
+          "service_id": 373,
+          "service_description": "slow-queries"
+        },
+        {
+          "host_name": "hqsipmon",
+          "host_id": 35,
+          "service_id": 393,
+          "service_description": "storage"
+        },
+        {
+          "host_name": "hqsipmon",
+          "host_id": 35,
+          "service_id": 394,
+          "service_description": "swap"
+        },
+        {
+          "host_name": "hqsipmon",
+          "host_id": 35,
+          "service_id": 395,
+          "service_description": "tcpcon"
+        },
+        {
+          "host_name": "hqsipmon",
+          "host_id": 35,
+          "service_id": 376,
+          "service_description": "threads-connected"
+        },
+        {
+          "host_name": "hqsipmon",
+          "host_id": 35,
+          "service_id": 396,
+          "service_description": "time"
+        },
+        {
+          "host_name": "hqsipmon",
+          "host_id": 35,
+          "service_id": 397,
+          "service_description": "udpcon"
+        },
+        {
+          "host_name": "hqsipmon",
+          "host_id": 35,
+          "service_id": 377,
+          "service_description": "uptime"
+        }
+      ],
+      "host_id_list": [
+        35
+      ],
+      "service_id_list": [
+        378,
+        360,
+        362,
+        379,
+        380,
+        363,
+        382,
+        364,
+        384,
+        385,
+        387,
+        388,
+        389,
+        390,
+        365,
+        391,
+        366,
+        367,
+        368,
+        369,
+        392,
+        370,
+        371,
+        373,
+        393,
+        394,
+        395,
+        376,
+        396,
+        397,
+        377
+      ]
+    }
+  }
+}

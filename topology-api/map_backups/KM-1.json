@@ -1,0 +1,326 @@
+{
+  "map": {
+    "id": "KM-1_1742967604202",
+    "title": "KM-1",
+    "state": 0,
+    "ignore_state": {
+      "host": [],
+      "service": [],
+      "hostgroup": [],
+      "servicegroup": [],
+      "map": [],
+      "metric": []
+    },
+    "state_type": "soft",
+    "contact": 1,
+    "label": "Contains 0 CRITICAL, 0 DOWN, 0 WARNING, 0 UNKNOWN.",
+    "nodes": [
+      {
+        "width": 37,
+        "height": 33,
+        "id": "1742967876330-8o89kp6dbnq",
+        "type": "rectangle",
+        "position": {
+          "x": -119.30001831054688,
+          "y": 29.699996948242188
+        },
+        "customData": {
+          "rotation": 0
+        },
+        "data": {
+          "label": "rectangle",
+          "id": "1742967876330-8o89kp6dbnq",
+          "index": 1,
+          "general": {
+            "label": ""
+          },
+          "appearance": {
+            "border_color": "#ccc",
+            "enable": true,
+            "background": "transparent",
+            "opacity": 1
+          },
+          "labelProps": {
+            "enable": false
+          },
+          "status": {
+            "status": []
+          },
+          "labelData": {
+            "enabled": true,
+            "value": "Custom Label",
+            "custom": false
+          },
+          "action": {
+            "url": null
+          },
+          "icon": null,
+          "locked": false
+        },
+        "style": {
+          "zIndex": 1000,
+          "width": 37,
+          "height": 33
+        },
+        "be_data": null,
+        "other_be_data": {
+          "services": []
+        },
+        "selected": false,
+        "dragging": false,
+        "resizing": false,
+        "positionAbsolute": {
+          "x": -119.30001831054688,
+          "y": 29.699996948242188
+        }
+      },
+      {
+        "width": 25,
+        "height": 25,
+        "id": "1742967898147-tglbhifuedd",
+        "type": "host",
+        "position": {
+          "x": -113.20002746582031,
+          "y": 34.54999542236328
+        },
+        "customData": {
+          "rotation": 0
+        },
+        "data": {
+          "label": "host",
+          "id": "1742967898147-tglbhifuedd",
+          "index": 2,
+          "general": {
+            "host_name": "NWCC_SRST",
+            "enable": true,
+            "host_id": 2786
+          },
+          "appearance": {
+            "viewType": null,
+            "iconSet": "dashboard_voice_gateway_ok.png",
+            "iconSize": null,
+            "enable": true,
+            "iconDir": "images"
+          },
+          "labelProps": {
+            "enable": true
+          },
+          "status": {
+            "status": []
+          },
+          "labelData": {
+            "enabled": true,
+            "value": "NWCC_SRST",
+            "custom": false
+          },
+          "action": {
+            "url": null
+          },
+          "icon": null,
+          "locked": false
+        },
+        "style": {
+          "zIndex": 1000,
+          "width": 25,
+          "height": 25
+        },
+        "be_data": null,
+        "other_be_data": {
+          "services": []
+        },
+        "positionAbsolute": {
+          "x": -113.20002746582031,
+          "y": 34.54999542236328
+        },
+        "selected": false,
+        "dragging": false,
+        "resizing": false
+      },
+      {
+        "width": 25,
+        "height": 25,
+        "id": "1742968017548-ejvsa7mymq",
+        "type": "host",
+        "position": {
+          "x": -63.20002746582031,
+          "y": 35.04999542236328
+        },
+        "customData": {
+          "rotation": 0
+        },
+        "data": {
+          "label": "host",
+          "id": "1742968017548-ejvsa7mymq",
+          "index": 3,
+          "general": {
+            "host_name": "KM1_PSTN_VG2",
+            "enable": true,
+            "host_id": 2950
+          },
+          "appearance": {
+            "viewType": null,
+            "iconSet": "dashboard_voice_gateway_ok.png",
+            "iconSize": null,
+            "enable": true,
+            "iconDir": "images"
+          },
+          "labelProps": {
+            "enable": true
+          },
+          "status": {
+            "status": []
+          },
+          "labelData": {
+            "enabled": true,
+            "value": "KM1_PSTN_VG2",
+            "custom": false
+          },
+          "action": {
+            "url": null
+          },
+          "icon": null,
+          "locked": false
+        },
+        "style": {
+          "zIndex": 1000,
+          "width": 25,
+          "height": 25
+        },
+        "be_data": null,
+        "other_be_data": {
+          "services": []
+        },
+        "positionAbsolute": {
+          "x": -63.20002746582031,
+          "y": 35.04999542236328
+        },
+        "selected": false,
+        "dragging": false,
+        "resizing": false
+      },
+      {
+        "width": 37,
+        "height": 33,
+        "id": "1742968029316-9ym7dzir9n8",
+        "type": "rectangle",
+        "position": {
+          "x": -182.2000274658203,
+          "y": 162.04999542236328
+        },
+        "customData": {
+          "rotation": 0
+        },
+        "data": {
+          "label": "rectangle",
+          "id": "1742968029316-9ym7dzir9n8",
+          "index": 4,
+          "general": {
+            "label": ""
+          },
+          "appearance": {
+            "border_color": "#ccc",
+            "enable": true,
+            "background": "transparent",
+            "opacity": 1
+          },
+          "labelProps": {
+            "enable": false
+          },
+          "status": {
+            "status": []
+          },
+          "labelData": {
+            "enabled": true,
+            "value": "Custom Label",
+            "custom": false
+          },
+          "action": {
+            "url": null
+          },
+          "icon": null,
+          "locked": false
+        },
+        "style": {
+          "zIndex": 1000,
+          "width": 37,
+          "height": 33
+        },
+        "be_data": null,
+        "other_be_data": {
+          "services": []
+        },
+        "selected": true,
+        "dragging": false,
+        "resizing": false,
+        "positionAbsolute": {
+          "x": -182.2000274658203,
+          "y": 162.04999542236328
+        }
+      }
+    ],
+    "edges": [],
+    "processed_data": {
+      "nodes": {
+        "host": [
+          {
+            "index": 2,
+            "object": "nodes",
+            "host_name": "NWCC_SRST",
+            "host_id": 2786
+          },
+          {
+            "index": 3,
+            "object": "nodes",
+            "host_name": "KM1_PSTN_VG2",
+            "host_id": 2950
+          }
+        ],
+        "service": [],
+        "hostgroup": [],
+        "servicegroup": [],
+        "map": [],
+        "metric": []
+      },
+      "edges": {
+        "host": [],
+        "service": [],
+        "hostgroup": [],
+        "servicegroup": [],
+        "map": [],
+        "metric": []
+      },
+      "hosts": [
+        {
+          "host_name": "NWCC_SRST",
+          "host_id": 2786
+        },
+        {
+          "host_name": "KM1_PSTN_VG2",
+          "host_id": 2950
+        }
+      ],
+      "services": [
+        {
+          "host_name": "NWCC_SRST",
+          "host_id": 2786,
+          "service_id": 5161,
+          "service_description": "Check Connected Phones"
+        },
+        {
+          "host_name": "KM1_PSTN_VG2",
+          "host_id": 2950,
+          "service_id": 5328,
+          "service_description": "Check Connected Phones"
+        }
+      ],
+      "host_id_list": [
+        2786,
+        2950
+      ],
+      "service_id_list": [
+        5161,
+        5328
+      ]
+    }
+  }
+}

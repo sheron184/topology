@@ -1,0 +1,7 @@
+sipmonautodisco:
+    prefix: "/{base_uri}api/"
+    resource: '../../www/modules/autodisco/routes/SipmonAutodisco.yaml'
+    defaults:
+        base_uri: "centreon/"
+    requirements:
+        base_uri: "(.+/)|.{0}"

@@ -1,0 +1,122 @@
+{
+  "map": {
+    "id": "xzczxcc_1734420351299",
+    "title": "xzczxcc",
+    "state": 0,
+    "ignore_state": {
+      "host": [],
+      "service": [],
+      "hostgroup": [],
+      "servicegroup": [],
+      "map": [],
+      "metric": []
+    },
+    "state_type": "soft",
+    "contact": 1,
+    "label": "Contains 0 CRITICAL, 0 DOWN, 0 WARNING, 0 UNKNOWN.",
+    "nodes": [
+      {
+        "width": 35,
+        "height": 35,
+        "id": "1734420355332-s202szuo9t",
+        "type": "service",
+        "position": {
+          "x": 175.19998168945312,
+          "y": 195.6999969482422
+        },
+        "customData": {
+          "rotation": 0
+        },
+        "data": {
+          "label": "service",
+          "id": "1734420355332-s202szuo9t",
+          "index": 1,
+          "general": {
+            "service_description": "cpu",
+            "service_id": 379,
+            "host_id": 35,
+            "enable": true,
+            "host_name": "hqsipmon"
+          },
+          "appearance": {
+            "viewType": null,
+            "iconSet": "building2_ok.png",
+            "iconSize": null,
+            "enable": true,
+            "iconDir": "images"
+          },
+          "labelProps": {
+            "enable": true
+          },
+          "status": {
+            "status": []
+          },
+          "labelData": {
+            "enabled": true,
+            "value": "cpu",
+            "custom": false
+          },
+          "action": {
+            "url": null
+          },
+          "icon": null,
+          "locked": false
+        },
+        "style": {
+          "zIndex": 1000
+        },
+        "be_data": null,
+        "other_be_data": {
+          "services": []
+        },
+        "selected": true,
+        "positionAbsolute": {
+          "x": 175.19998168945312,
+          "y": 195.6999969482422
+        },
+        "dragging": false
+      }
+    ],
+    "edges": [],
+    "processed_data": {
+      "nodes": {
+        "host": [],
+        "service": [
+          {
+            "index": 1,
+            "object": "nodes",
+            "host_name": "hqsipmon",
+            "host_id": 35,
+            "service_description": "cpu",
+            "service_id": 379
+          }
+        ],
+        "hostgroup": [],
+        "servicegroup": [],
+        "map": [],
+        "metric": []
+      },
+      "edges": {
+        "host": [],
+        "service": [],
+        "hostgroup": [],
+        "servicegroup": [],
+        "map": [],
+        "metric": []
+      },
+      "hosts": [],
+      "services": [
+        {
+          "host_name": "hqsipmon",
+          "host_id": 35,
+          "service_description": "cpu",
+          "service_id": 379
+        }
+      ],
+      "host_id_list": [],
+      "service_id_list": [
+        379
+      ]
+    }
+  }
+}

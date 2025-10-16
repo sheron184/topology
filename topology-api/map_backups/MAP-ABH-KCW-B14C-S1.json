@@ -1,0 +1,471 @@
+{
+  "map": {
+    "id": "MAP-ABH-KCW-B14C-S1_1742494429557",
+    "title": "MAP-ABH-KCW-B14C-S1",
+    "state": 0,
+    "ignore_state": {
+      "host": [],
+      "service": [],
+      "hostgroup": [],
+      "servicegroup": [],
+      "map": [],
+      "metric": []
+    },
+    "state_type": "soft",
+    "contact": 1,
+    "label": "Contains 0 CRITICAL, 0 DOWN, 0 WARNING, 0 UNKNOWN.",
+    "nodes": [
+      {
+        "width": 35,
+        "height": 35,
+        "id": "1742494456384-ie69ims7fe",
+        "type": "host",
+        "position": {
+          "x": -88.5,
+          "y": 274.5
+        },
+        "customData": {
+          "rotation": 0
+        },
+        "data": {
+          "label": "host",
+          "id": "1742494456384-ie69ims7fe",
+          "index": 1,
+          "general": {
+            "host_name": "ABH-KCW-B14C-S1",
+            "enable": true,
+            "host_id": 263
+          },
+          "appearance": {
+            "viewType": null,
+            "iconSet": "dashboard_layer3_switch_ok.png",
+            "iconSize": null,
+            "enable": true,
+            "iconDir": "images"
+          },
+          "labelProps": {
+            "enable": true
+          },
+          "status": {
+            "status": []
+          },
+          "labelData": {
+            "enabled": true,
+            "value": "ABH-KCW-B14C-S1",
+            "custom": false
+          },
+          "action": {
+            "url": null
+          },
+          "icon": null,
+          "locked": false
+        },
+        "style": {
+          "zIndex": 1000
+        },
+        "be_data": null,
+        "other_be_data": {
+          "services": []
+        },
+        "selected": true,
+        "dragging": false,
+        "positionAbsolute": {
+          "x": -88.5,
+          "y": 274.5
+        }
+      },
+      {
+        "width": 50,
+        "height": 50,
+        "id": "1742494553567-il9st9pmxvb",
+        "type": "host",
+        "position": {
+          "x": 79,
+          "y": 242
+        },
+        "customData": {
+          "rotation": 0
+        },
+        "data": {
+          "label": "host",
+          "id": "1742494553567-il9st9pmxvb",
+          "index": 2,
+          "general": {
+            "host_name": "SEP2C31246E0E29",
+            "enable": true,
+            "host_id": 882
+          },
+          "appearance": {
+            "viewType": null,
+            "iconSet": "phone_ok.png",
+            "iconSize": null,
+            "enable": true,
+            "iconDir": "images"
+          },
+          "labelProps": {
+            "enable": true
+          },
+          "status": {
+            "status": []
+          },
+          "labelData": {
+            "enabled": true,
+            "value": "SEP2C31246E0E29",
+            "custom": false
+          },
+          "action": {
+            "url": null
+          },
+          "icon": null,
+          "locked": false
+        },
+        "style": {
+          "zIndex": 1000
+        },
+        "be_data": null,
+        "other_be_data": {
+          "services": []
+        },
+        "selected": true,
+        "dragging": false,
+        "positionAbsolute": {
+          "x": 79,
+          "y": 242
+        }
+      },
+      {
+        "id": "1742494621562-luacghae98",
+        "type": "updownlink",
+        "position": {
+          "x": -47,
+          "y": 292.5
+        },
+        "width": 10,
+        "height": 10,
+        "customData": {
+          "rotation": 0
+        },
+        "data": {
+          "label": "updownlink",
+          "id": "1742494621562-j46jmvwxj0s",
+          "index": 3,
+          "general": {
+            "label": ""
+          },
+          "appearance": {
+            "viewType": null,
+            "iconSet": null,
+            "iconSize": null
+          },
+          "labelProps": {
+            "enable": true
+          },
+          "status": {
+            "status": []
+          },
+          "labelData": {
+            "enabled": true,
+            "value": "Custom Label",
+            "custom": false
+          },
+          "action": {
+            "url": null
+          },
+          "icon": null,
+          "locked": false
+        },
+        "style": {
+          "zIndex": 1000
+        },
+        "be_data": null,
+        "other_be_data": {
+          "services": []
+        },
+        "selected": true,
+        "positionAbsolute": {
+          "x": -47,
+          "y": 292.5
+        },
+        "dragging": false
+      },
+      {
+        "id": "1742494621562-5wagcowk4vs",
+        "type": "updownlink",
+        "position": {
+          "x": 20.5,
+          "y": 216.5
+        },
+        "width": 50,
+        "height": 50,
+        "customData": {
+          "rotation": 0
+        },
+        "data": {
+          "label": "updownlink",
+          "id": "1742494621562-j46jmvwxj0s",
+          "index": 4,
+          "general": {
+            "label": ""
+          },
+          "appearance": {
+            "viewType": null,
+            "iconSet": null,
+            "iconSize": null
+          },
+          "labelProps": {
+            "enable": true
+          },
+          "status": {
+            "status": []
+          },
+          "labelData": {
+            "enabled": true,
+            "value": "Custom Label",
+            "custom": false
+          },
+          "action": {
+            "url": null
+          },
+          "icon": null,
+          "locked": false
+        },
+        "style": {
+          "zIndex": 1000
+        },
+        "be_data": null,
+        "other_be_data": {
+          "services": []
+        }
+      },
+      {
+        "id": "1742494621562-a3yvexw9s27",
+        "type": "updownlink",
+        "position": {
+          "x": 70.5,
+          "y": 166.5
+        },
+        "width": 50,
+        "height": 50,
+        "customData": {
+          "rotation": 0
+        },
+        "data": {
+          "label": "updownlink",
+          "id": "1742494621562-j46jmvwxj0s",
+          "index": 5,
+          "general": {
+            "label": ""
+          },
+          "appearance": {
+            "viewType": null,
+            "iconSet": null,
+            "iconSize": null
+          },
+          "labelProps": {
+            "enable": true
+          },
+          "status": {
+            "status": []
+          },
+          "labelData": {
+            "enabled": true,
+            "value": "Custom Label",
+            "custom": false
+          },
+          "action": {
+            "url": null
+          },
+          "icon": null,
+          "locked": false
+        },
+        "style": {
+          "zIndex": 1000
+        },
+        "be_data": null,
+        "other_be_data": {
+          "services": []
+        }
+      }
+    ],
+    "edges": [
+      {
+        "source": "1742494621562-luacghae98",
+        "target": "1742494621562-5wagcowk4vs",
+        "type": "ToEdge",
+        "be_data": null,
+        "isConnectable": false,
+        "isValidConnection": false,
+        "isConnectableStart": false,
+        "customLink": true,
+        "index": 1,
+        "locked": false,
+        "data": {
+          "appearance": {
+            "viewType": null,
+            "customInterfaceLabelPos": false,
+            "interfaceLabelPos": {
+              "inx": 0,
+              "iny": 0,
+              "outx": 0,
+              "outy": 0
+            },
+            "displayInOutTraffic": true,
+            "displayInOutTrafficPrecentage": false,
+            "displayOnlyTrafficPercentage": false,
+            "labelFontSize": 8,
+            "strokeWidth": 3,
+            "defaultAnimated": false,
+            "dataFlowAnimated": false
+          },
+          "general": {
+            "type": null,
+            "params": null
+          },
+          "status": {
+            "status": []
+          }
+        },
+        "id": "reactflow__edge-1742494621562-9qq1w9zrp9",
+        "otherEdge": "reactflow__edge-1742494621562-muoi9e5y82f",
+        "customTwoWay": true,
+        "other_be_data": {
+          "services": []
+        }
+      },
+      {
+        "source": "1742494621562-5wagcowk4vs",
+        "target": "1742494621562-a3yvexw9s27",
+        "type": "FromEdge",
+        "be_data": null,
+        "isConnectable": false,
+        "isValidConnection": false,
+        "isConnectableStart": false,
+        "customLink": true,
+        "index": 2,
+        "locked": false,
+        "data": {
+          "appearance": {
+            "viewType": null,
+            "customInterfaceLabelPos": false,
+            "interfaceLabelPos": {
+              "inx": 0,
+              "iny": 0,
+              "outx": 0,
+              "outy": 0
+            },
+            "displayInOutTraffic": true,
+            "displayInOutTrafficPrecentage": false,
+            "displayOnlyTrafficPercentage": false,
+            "labelFontSize": 8,
+            "strokeWidth": 3,
+            "defaultAnimated": false,
+            "dataFlowAnimated": false
+          },
+          "general": {
+            "type": null,
+            "params": null
+          },
+          "status": {
+            "status": []
+          }
+        },
+        "id": "reactflow__edge-1742494621562-muoi9e5y82f",
+        "otherEdge": "reactflow__edge-1742494621562-9qq1w9zrp9",
+        "customTwoWay": true,
+        "interfaceLabelPos": {
+          "inx": 0,
+          "iny": 0,
+          "outx": 0,
+          "outy": 0
+        },
+        "other_be_data": {
+          "services": []
+        }
+      }
+    ],
+    "processed_data": {
+      "nodes": {
+        "host": [
+          {
+            "index": 1,
+            "object": "nodes",
+            "host_name": "ABH-KCW-B14C-S1",
+            "host_id": 263
+          },
+          {
+            "index": 2,
+            "object": "nodes",
+            "host_name": "SEP2C31246E0E29",
+            "host_id": 882
+          }
+        ],
+        "service": [],
+        "hostgroup": [],
+        "servicegroup": [],
+        "map": [],
+        "metric": []
+      },
+      "edges": {
+        "host": [],
+        "service": [],
+        "hostgroup": [],
+        "servicegroup": [],
+        "map": [],
+        "metric": []
+      },
+      "hosts": [
+        {
+          "host_name": "ABH-KCW-B14C-S1",
+          "host_id": 263
+        },
+        {
+          "host_name": "SEP2C31246E0E29",
+          "host_id": 882
+        }
+      ],
+      "services": [
+        {
+          "host_name": "ABH-KCW-B14C-S1",
+          "host_id": 263,
+          "service_id": 2591,
+          "service_description": "Check Connected Phones"
+        },
+        {
+          "host_name": "ABH-KCW-B14C-S1",
+          "host_id": 263,
+          "service_id": 2183,
+          "service_description": "cpu"
+        },
+        {
+          "host_name": "ABH-KCW-B14C-S1",
+          "host_id": 263,
+          "service_id": 2186,
+          "service_description": "memory"
+        },
+        {
+          "host_name": "ABH-KCW-B14C-S1",
+          "host_id": 263,
+          "service_id": 2188,
+          "service_description": "uptime"
+        },
+        {
+          "host_name": "SEP2C31246E0E29",
+          "host_id": 882,
+          "service_id": 2998,
+          "service_description": "Ping"
+        }
+      ],
+      "host_id_list": [
+        263,
+        882
+      ],
+      "service_id_list": [
+        2591,
+        2183,
+        2186,
+        2188,
+        2998
+      ]
+    }
+  }
+}

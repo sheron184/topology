@@ -1,0 +1,116 @@
+.reactflow-wrapper {
+    position: relative; /* Ensure the wrapper is a positioning context */
+}
+
+.reactflow-wrapper > .controls {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2; /* Adjust the z-index as needed */
+}
+
+.dndflow {
+  flex-direction: column;
+  display: flex;
+  flex-grow: 1;
+  height: 100vh !important;
+}
+
+.dndflow aside {
+  padding: 15px 10px;
+  font-size: 12px;
+}
+
+.dndflow aside .description {
+  margin-bottom: 10px;
+}
+
+.dndflow .dndnode {
+  height: 20px;
+  padding: 4px;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: grab;
+}
+
+.react-flow__attribution{
+  display: none !important; 
+}
+
+.triangle-node {
+  background-color: "#9ca8b3";
+  width: 0px;
+  height: 0px;
+  border-style: inset;
+  border-width: 0 50px 80px 50px;
+  border-color: transparent transparent #9ca8b3 transparent;
+  float: left;
+  transform: rotate(360deg);
+  -ms-transform: rotate(360deg);
+  -moz-transform: rotate(360deg);
+  -webkit-transform: rotate(360deg);
+  -o-transform: rotate(360deg);
+}
+
+.triangle-node-text {
+  text-align: center;
+  top: 40px;
+  left: -23px;
+  position: relative;
+  width: 46px;
+  height: 46px;
+  margin: 0px;
+}
+
+
+.dndflow .dndnode.input {
+  border-color: #0041d0;
+}
+
+.dndflow .dndnode.output {
+  border-color: #ff0072;
+}
+
+.dndflow .reactflow-wrapper {
+  flex-grow: 1;
+  height: 100vh !important;
+}
+.react-flow {
+    flex-grow: 1;
+    height: 100vh !important;
+}
+
+.dndflow .selectall {
+  margin-top: 10px;
+}
+
+svg.react-flow__edges.react-flow__container {
+  z-index: 999999999999 !important;
+}
+
+@media screen and (min-width: 768px) {
+  .dndflow {
+    flex-direction: row;
+  }
+
+  .dndflow aside {
+    width: 20%;
+    max-width: 250px;
+  }
+}
+html,
+body {
+  height: 100vh !important;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  line-height: unset;
+}
+
+#root {
+  height: 100vh !important;
+  overflow: auto;
+}
+

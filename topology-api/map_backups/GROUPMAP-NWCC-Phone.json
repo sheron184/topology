@@ -1,0 +1,370 @@
+{
+  "map": {
+    "id": "GROUPMAP-NWCC-Phone_1745466570048",
+    "title": "GROUPMAP-NWCC-Phone",
+    "state": 0,
+    "ignore_state": {
+      "host": [],
+      "service": [],
+      "hostgroup": [],
+      "servicegroup": [],
+      "map": [],
+      "metric": []
+    },
+    "state_type": "soft",
+    "contact": 1,
+    "label": "Contains 0 CRITICAL, 0 DOWN, 0 WARNING, 0 UNKNOWN.",
+    "nodes": [
+      {
+        "width": 50,
+        "height": 50,
+        "id": "1745466620399-kqv8gi7bli",
+        "type": "hostgroup",
+        "position": {
+          "x": 168.19998168945312,
+          "y": 155.6999969482422
+        },
+        "customData": {
+          "rotation": 0
+        },
+        "data": {
+          "label": "hostgroup",
+          "id": "1745466620399-kqv8gi7bli",
+          "index": 1,
+          "general": {
+            "group_name": "IPT-Cluster.NWCC-Phone",
+            "enable": true,
+            "group_id": "33"
+          },
+          "appearance": {
+            "viewType": null,
+            "iconSet": "building1_ok.png",
+            "iconSize": null,
+            "enable": true,
+            "iconDir": "images"
+          },
+          "labelProps": {
+            "enable": true
+          },
+          "status": {
+            "status": []
+          },
+          "labelData": {
+            "enabled": true,
+            "value": "IPT-Cluster.NWCC-Phone",
+            "custom": false
+          },
+          "action": {
+            "url": null
+          },
+          "icon": null,
+          "locked": false
+        },
+        "style": {
+          "zIndex": 1000
+        },
+        "be_data": null,
+        "positionAbsolute": {
+          "x": 168.19998168945312,
+          "y": 155.6999969482422
+        },
+        "selected": true,
+        "dragging": true,
+        "other_be_data": {
+          "services": []
+        }
+      },
+      {
+        "width": 50,
+        "height": 50,
+        "id": "1745466721833-o61jbbga1j",
+        "type": "host",
+        "position": {
+          "x": -83.70002746582031,
+          "y": 156.04999542236328
+        },
+        "customData": {
+          "rotation": 0
+        },
+        "data": {
+          "label": "host",
+          "id": "1745466721833-o61jbbga1j",
+          "index": 2,
+          "general": {
+            "host_name": "THU-NWCC-F1-S1",
+            "enable": true,
+            "host_id": 2785
+          },
+          "appearance": {
+            "viewType": null,
+            "iconSet": "dashboard_telephony_router_ok.png",
+            "iconSize": null,
+            "enable": true,
+            "iconDir": "images"
+          },
+          "labelProps": {
+            "enable": true
+          },
+          "status": {
+            "status": []
+          },
+          "labelData": {
+            "enabled": true,
+            "value": "THU-NWCC-F1-S1",
+            "custom": false
+          },
+          "action": {
+            "url": null
+          },
+          "icon": null,
+          "locked": false
+        },
+        "style": {
+          "zIndex": 1000
+        },
+        "be_data": null,
+        "other_be_data": {
+          "services": []
+        },
+        "positionAbsolute": {
+          "x": -83.70002746582031,
+          "y": 156.04999542236328
+        },
+        "selected": true,
+        "dragging": false
+      }
+    ],
+    "edges": [
+      {
+        "source": "1745466721833-o61jbbga1j",
+        "sourceHandle": "1745466721833-o61jbbga1j.right2",
+        "target": "1745466620399-kqv8gi7bli",
+        "targetHandle": "1745466620399-kqv8gi7bli.right2",
+        "isConnectable": true,
+        "isDraggable": true,
+        "type": "ToEdge",
+        "be_data": null,
+        "index": 1,
+        "locked": false,
+        "customTwoWay": false,
+        "otherEdge": null,
+        "animated": false,
+        "dataFlowAnimated": false,
+        "data": {
+          "appearance": {
+            "viewType": null,
+            "defaultAnimated": false,
+            "dataFlowAnimated": true,
+            "strokeWidth": 3,
+            "interfaceLabelPos": {
+              "inx": 0,
+              "iny": 0,
+              "outx": 0,
+              "outy": 0
+            },
+            "customInterfaceLabelPos": false,
+            "displayInOutTraffic": false,
+            "displayInOutTrafficPrecentage": false,
+            "displayOnlyTrafficPercentage": false,
+            "labelFontSize": 8
+          },
+          "general": {
+            "type": null,
+            "params": null
+          },
+          "status": {
+            "status": []
+          }
+        },
+        "id": "reactflow__edge-1745466721833-o61jbbga1j1745466721833-o61jbbga1j.right2-1745466620399-kqv8gi7bli1745466620399-kqv8gi7bli.right2",
+        "other_be_data": {
+          "services": []
+        }
+      }
+    ],
+    "processed_data": {
+      "nodes": {
+        "host": [
+          {
+            "index": 2,
+            "object": "nodes",
+            "host_name": "THU-NWCC-F1-S1",
+            "host_id": 2785
+          }
+        ],
+        "service": [],
+        "hostgroup": [
+          {
+            "index": 1,
+            "object": "nodes",
+            "group_name": "IPT-Cluster.NWCC-Phone",
+            "group_id": "33",
+            "hosts": [
+              {
+                "host_id": 2785,
+                "host_name": "THU-NWCC-F1-S1"
+              },
+              {
+                "host_id": 3505,
+                "host_name": "SEP009AD2F0D03C"
+              },
+              {
+                "host_id": 3521,
+                "host_name": "SEP009AD2F0D048"
+              },
+              {
+                "host_id": 3503,
+                "host_name": "SEP009AD2F0E992"
+              },
+              {
+                "host_id": 3519,
+                "host_name": "SEP009AD2F0EF12"
+              },
+              {
+                "host_id": 3514,
+                "host_name": "SEP009AD2F0F3D4"
+              },
+              {
+                "host_id": 3527,
+                "host_name": "SEP009AD2F0F4EA"
+              },
+              {
+                "host_id": 3512,
+                "host_name": "SEP009AD2F0F5D0"
+              },
+              {
+                "host_id": 3536,
+                "host_name": "SEP009AD2F0FAA6"
+              },
+              {
+                "host_id": 3520,
+                "host_name": "SEP009AD2F0FC4A"
+              },
+              {
+                "host_id": 3502,
+                "host_name": "SEP009AD2F1326C"
+              },
+              {
+                "host_id": 3510,
+                "host_name": "SEP009AD2F132BC"
+              },
+              {
+                "host_id": 3531,
+                "host_name": "SEP009AD2F13372"
+              },
+              {
+                "host_id": 3517,
+                "host_name": "SEP009AD2F13612"
+              },
+              {
+                "host_id": 4260,
+                "host_name": "SEP009AD2F0EA60"
+              }
+            ]
+          }
+        ],
+        "servicegroup": [],
+        "map": [],
+        "metric": []
+      },
+      "edges": {
+        "host": [],
+        "service": [],
+        "hostgroup": [],
+        "servicegroup": [],
+        "map": [],
+        "metric": []
+      },
+      "hosts": [
+        {
+          "host_id": 2785,
+          "host_name": "THU-NWCC-F1-S1"
+        },
+        {
+          "host_id": 3505,
+          "host_name": "SEP009AD2F0D03C"
+        },
+        {
+          "host_id": 3521,
+          "host_name": "SEP009AD2F0D048"
+        },
+        {
+          "host_id": 3503,
+          "host_name": "SEP009AD2F0E992"
+        },
+        {
+          "host_id": 3519,
+          "host_name": "SEP009AD2F0EF12"
+        },
+        {
+          "host_id": 3514,
+          "host_name": "SEP009AD2F0F3D4"
+        },
+        {
+          "host_id": 3527,
+          "host_name": "SEP009AD2F0F4EA"
+        },
+        {
+          "host_id": 3512,
+          "host_name": "SEP009AD2F0F5D0"
+        },
+        {
+          "host_id": 3536,
+          "host_name": "SEP009AD2F0FAA6"
+        },
+        {
+          "host_id": 3520,
+          "host_name": "SEP009AD2F0FC4A"
+        },
+        {
+          "host_id": 3502,
+          "host_name": "SEP009AD2F1326C"
+        },
+        {
+          "host_id": 3510,
+          "host_name": "SEP009AD2F132BC"
+        },
+        {
+          "host_id": 3531,
+          "host_name": "SEP009AD2F13372"
+        },
+        {
+          "host_id": 3517,
+          "host_name": "SEP009AD2F13612"
+        },
+        {
+          "host_id": 4260,
+          "host_name": "SEP009AD2F0EA60"
+        }
+      ],
+      "services": [
+        {
+          "host_name": "THU-NWCC-F1-S1",
+          "host_id": 2785,
+          "service_id": 5157,
+          "service_description": "Check Connected Phones"
+        }
+      ],
+      "host_id_list": [
+        2785,
+        3505,
+        3521,
+        3503,
+        3519,
+        3514,
+        3527,
+        3512,
+        3536,
+        3520,
+        3502,
+        3510,
+        3531,
+        3517,
+        4260
+      ],
+      "service_id_list": [
+        5157
+      ]
+    }
+  }
+}

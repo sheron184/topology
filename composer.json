@@ -1,0 +1,21 @@
+{
+    "name": "nuone/autodisco",
+    "description": "sipmon Auto Discovery module",
+    "type": "library",
+    "license": "MIT",
+    "autoload": {
+        "psr-4": {
+            "Nuone\\Autodisco\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "nu-one",
+            "email": "nuwan@synergysis.com"
+        }
+    ],
+    "minimum-stability": "stable",
+    "require-dev": {
+        "phpunit/phpunit": "^10"
+    }
+}
