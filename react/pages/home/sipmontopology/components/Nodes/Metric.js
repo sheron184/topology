@@ -5,7 +5,7 @@ import Typography from '@mui/material/Typography';
 import States from "../utils/States.js";
 import Paper from '@mui/material/Paper';
 import MetricContext from "../Contexts/MetricContext.js";
-import '../nodes.css';
+import '../../assets/nodes.css';
 import InvalidObjectContext from "../Contexts/InvalidObjectContext.js";
 
 const Metric = ({ data, selected }) => {
@@ -21,6 +21,8 @@ const Metric = ({ data, selected }) => {
   const [nodeKey, setNodeKey] = useState(1);
   const [fontSize, setFontSize] = useState(null);
   const [invalidObject, setInvalidObject] = useState(false);
+
+  const label = data.general.metric_name ?? node.type;
 
   const handleHover = () => {
     !data.labelData.enabled && setHoverd(true);
@@ -67,28 +69,27 @@ const Metric = ({ data, selected }) => {
 
   return (
     <>
-      {node.be_data || invalidObject ?
+      {(node.be_data && node.data.locked) || invalidObject ?
         <NodeToolbar
           onMouseEnter={() => setContextMouseOver(true)}
           onMouseLeave={() => setContextMouseOver(false)}
           isVisible={mouseOver || contextMouseOver}
-          align="start"
-          position={"bottom"}>
-          <Paper elevation={3} sx={{ padding: '12px' }}>
-            {!invalidObject ?
-              <MetricContext
-                item={node}
-                beData={node.be_data}
-                type="node"
-                handleEdit={() => { }} /> : <InvalidObjectContext node={node} />}
+          position={"right"}>
+          <Paper sx={{ padding: '12px' }}>
+            {!invalidObject ? <MetricContext
+              item={node}
+              beData={node.be_data}
+              type="node"
+              handleEdit={() => { }} /> : <InvalidObjectContext node={node} />}
           </Paper>
         </NodeToolbar> : null}
+
       <div
         key={nodeKey}
         style={{
           position: 'relative'
         }}
-        className={`animate__animated ${animateClass}`}
+        className={`animate__animated ${animateClass} animate__repeat-3`}
         ref={nodeRef}
         onMouseLeave={handleMouseLeave}
         onMouseEnter={handleHover}>
@@ -96,32 +97,52 @@ const Metric = ({ data, selected }) => {
           sx={{
             color: labelStateColor,
             textAlign: 'center',
-            opacity: invalidObject ? 0.3 : 1,
             fontSize: fontSize ?? '32px'
           }}
         >
-          {`${node.be_data ? (node.be_data.metric_id ? node.be_data.current_value : '') : ''}${node.be_data ? (node.be_data.metric_id ? node.be_data.unit_name : '') : ''}`}
+          {`${node.be_data ? (node.be_data.metric_id ? node.be_data.current_value : '') : 'Metric'}${node.be_data ? (node.be_data.metric_id ? node.be_data.unit_name : '') : 'Metric'}`}
         </Typography>
-        <Typography
-          variant="body1"
-          sx={{
-            textAlign: 'center',
-            lineHeight: '1.0',
-            fontSize: '6px',
-            color: '#fff',
-            background: labelStateColor,
-            width: 'fit-content',
-            marginLeft: 'auto',
-            marginRight: 'auto',
-            padding: '2px 3px',
-            borderRadius: '3px',
-            marginBottom: '5px'
-          }}>
-          {data.labelData.custom ? data.labelData.value : (data.general.metric_name ?? node.type)}
-        </Typography>
+        <div style={{
+          position: 'absolute',
+          bottom: '-10px',
+        }}>
+          {hoverd ?
+            <Typography
+              variant="body2"
+              sx={{
+                textAlign: 'center',
+                lineHeight: '1.0',
+                fontSize: '6px',
+                color: '#fff',
+                background: labelStateColor,
+                width: 'fit-content',
+                padding: '2px 3px',
+                borderRadius: '3px',
+              }}>
+              {label}
+            </Typography>
+            :
+            <>
+              {data.labelData.enabled ?
+                <Typography
+                  variant="body2"
+                  sx={{
+                    textAlign: 'center',
+                    background: labelStateColor,
+                    width: "fit-content",
+                    padding: '2px 3px',
+                    borderRadius: '3px',
+                    fontSize: '0.4rem'
+                  }}>
+                  {data.labelData.custom ? data.labelData.value : (data.general.metric_name ?? node.type)}
+                </Typography>
+                : null
+              }
+            </>
+          }
+        </div>
       </div>
     </>
-
   );
 }
 

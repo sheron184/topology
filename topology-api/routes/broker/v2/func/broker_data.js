@@ -2,7 +2,8 @@ const fs = require("fs");
 const util = require("util");
 const readFileAsync = util.promisify(fs.readFile);
 const logger = require("../../../../logger.js");
-const { broker } = require("../../../../axios.js");
+const { broker, requestApiToken } = require("../../../../axios.js");
+const { getCronData } = require("../../../../services/cron.js");
 
 // Initialize cache
 const NodeCache = require("node-cache");
@@ -10,10 +11,11 @@ const brokerCache = new NodeCache({ deleteOnExpire: true });
 
 const cacheTime = 0; // 5 seconds
 
-async function readCronData() {
-  const rd = await readFileAsync(`/opt/sipmontopology/cron_data.json`, "utf8");
-  const json = JSON.parse(rd);
-  return json;
+function readCronData() {
+  // const rd = await readFileAsync(`/opt/sipmontopology/cron_data.json`, "utf8");
+  // const json = JSON.parse(rd);
+  // return json;
+  return getCronData();
 }
 
 /**
@@ -39,15 +41,6 @@ async function readCronData() {
  */
 const brokerData = {
   singleService: async (host_name, service_description) => {
-    // const payload = await broker.post('index.php?action=action&object=centreon_clapi', {
-    //     "action": "show",
-    //     "object": "SERVICE",
-    //     "values": {
-    //         "host": host_name,
-    //         "description": service_description
-    //     }
-    // });
-
     const payload = await broker.get(
       `index.php?object=centreon_realtime_services&action=list&search=${service_description}&searchHost=${host_name}`
     ).catch(error => {
@@ -58,6 +51,9 @@ const brokerData = {
         url: req.url,
       });
     });
+    if (!payload || payload.data.length === 0) {
+      return null;
+    }
     return payload.data[0] ?? null;
   },
   singleHost: async (host_name) => {
@@ -67,6 +63,8 @@ const brokerData = {
       return data;
     }
 
+    // return (await readCronData()).hosts.find((h) => h.name === host_name) || null;
+
     const payload = await broker.get(
       `index.php?object=centreon_realtime_hosts&action=list&search=${host_name}`
     ).catch(error => {
@@ -75,13 +73,18 @@ const brokerData = {
         status: 500,
       });
     });
+
+    if (!payload) {
+      return null;
+    }
+
     brokerCache.set(`host_${host_name}_status`, payload.data[0], cacheTime);
 
     return payload.data[0];
   },
   hosts: async () => {
     try {
-      const cron_data = await readCronData();
+      const cron_data = readCronData();
       return cron_data.hosts;
     } catch (error) {
       logger.error("Error fetching hosts from cron_data", {
@@ -92,7 +95,7 @@ const brokerData = {
   },
   services: async () => {
     try {
-      const cron_data = await readCronData();
+      const cron_data = readCronData();
       return cron_data.services;
     } catch (error) {
       logger.error("Error fetching services from cron_data", {
@@ -103,8 +106,7 @@ const brokerData = {
   },
   hostgroups: async () => {
     try {
-      const cron_data = await readCronData();
-      return cron_data.hostgroups;
+      return readCronData().hostgroups;
     } catch (error) {
       logger.error("Error fetching hostgroups from cron_data", {
         message: error,
@@ -114,7 +116,7 @@ const brokerData = {
   },
   servicegroups: async () => {
     try {
-      const cron_data = await readCronData();
+      const cron_data = readCronData();
       return cron_data.servicegroups;
     } catch (error) {
       logger.error("Error fetching servicegroups from cron_data", {
@@ -132,7 +134,10 @@ const brokerData = {
         status: 500,
       });
     });
-    return payload.data;
+    if (!payload || !payload.data) {
+      return [];
+    }
+    return payload.data || [];
   },
   servicesOfAHostCron: (host_name, services) => {
     return services.filter((s) => s.host_name === host_name);
@@ -157,6 +162,10 @@ const brokerData = {
         status: 500,
       });
     });
+
+    if (!payload || !payload.data || !payload.data.result) {
+      return [];
+    }
 
     brokerCache.set(
       `services_of_group_${group}`,
@@ -186,6 +195,10 @@ const brokerData = {
         status: 500,
       });
     });
+
+    if (!payload || !payload.data || !payload.data.result) {
+      return [];
+    }
 
     brokerCache.set(`hosts_of_group_${group}`, payload.data.result, cacheTime);
 
@@ -217,6 +230,10 @@ const brokerData = {
       );
     });
 
+    if (!payload || !payload.data || !payload.data.result) {
+      return [];
+    }
+
     brokerCache.set(
       `macros_of_${host_name}_${service_description}`,
       payload.data.result,
@@ -234,6 +251,10 @@ const brokerData = {
         status: 500,
       });
     });
+
+    if (!payload || !payload.data) {
+      return [];
+    }
     return payload.data;
   },
   servicesFromBroker: async () => {
@@ -245,6 +266,9 @@ const brokerData = {
         status: 500,
       });
     });
+    if (!payload || !payload.data) {
+      return [];
+    }
     return payload.data;
   },
   hostGroupsFromBroker: async () => {
@@ -260,6 +284,9 @@ const brokerData = {
         status: 500,
       });
     });
+    if (!payload || !payload.data || !payload.data.result) {
+      return [];
+    }
     return payload.data.result;
   },
   serviceGroupsFromBroker: async () => {
@@ -275,22 +302,29 @@ const brokerData = {
         status: 500,
       });
     });
+    if (!payload || !payload.data || !payload.data.result) {
+      return [];
+    }
     return payload.data.result;
   },
   getPerformanceMetrics: async (host_id, service_id, start, end) => {
     try {
+      const apiToken = process.env.API_KEY || await requestApiToken();
       const payload = await broker.get(
-        `latest/monitoring/hosts/${host_id}/services/${service_id}/metrics/performance`,
+        `/latest/monitoring/hosts/${host_id}/services/${service_id}/metrics/performance`,
         {
           params: {
             start,
             end,
           },
           headers: {
-            Authorization: `Bearer ${process.env.API_KEY}`,
+            "X-AUTH-TOKEN": apiToken,
           },
         }
       );
+      if (!payload || !payload.data) {
+        throw new Error("No data received from performance metrics API");
+      }
       return payload.data;
     } catch (error) {
       // Log the error for debugging purposes
@@ -299,7 +333,7 @@ const brokerData = {
     }
   },
   hostsOfAGroupFromCronData: async (group) => {
-    const cron_data = await readCronData();
+    const cron_data = readCronData();
     const hgs = cron_data.hostgroups;
     hg = hgs.filter((h) => h.name === group)[0];
     return hg.hosts;

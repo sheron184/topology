@@ -1,7 +1,16 @@
 <?php
-$host = gethostname();
-$hostname = gethostbyname($host);
-//echo $hostname;
+function getIPv4()
+{
+    // Get all IPv4 addresses from all interfaces
+    $output = shell_exec("/sbin/ip -4 addr show | grep inet | grep -v 127.0.0.1 | awk '{print $2}' | cut -d/ -f1");
+
+    // Filter out any possible invalid or internal IPs
+    $ips = array_filter(explode("\n", trim($output)));
+    return $ips ? reset($ips) : null;  // Return first valid IPv4
+}
+
+$hostname = getIPv4();
+
 function loadEnv($filePath)
 {
     if (!file_exists($filePath)) {
@@ -32,9 +41,9 @@ loadEnv($envFilePath);
 
 function getAuthToken($hostname, $username, $password)
 {
-    
+
     $ch = curl_init();
-    curl_setopt($ch, CURLOPT_URL, 'http://' . $hostname . '/sipmon/api/index.php?action=authenticate');
+    curl_setopt($ch, CURLOPT_URL, 'https://' . $hostname . '/sipmon/api/index.php?action=authenticate');
     curl_setopt($ch, CURLOPT_POST, true);
     $postData = array(
         'username' => $username,
@@ -42,6 +51,8 @@ function getAuthToken($hostname, $username, $password)
     );
     curl_setopt($ch, CURLOPT_POSTFIELDS, http_build_query($postData));
     curl_setopt($ch, CURLOPT_HTTPHEADER, array('Content-Type: application/x-www-form-urlencoded'));
+    curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false); // <--- Add this for testing
+    curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 0);
     curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
     $response = curl_exec($ch);
     curl_close($ch);
@@ -67,6 +78,8 @@ function makeApiRequest($url, $token, $postData = null)
         'centreon-auth-token: ' . $token,
         'Accept: application/json'
     ));
+    curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false); // <--- Add this for testing
+    curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 0);
     curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
     $response = curl_exec($ch);
     curl_close($ch);
@@ -78,17 +91,17 @@ function makeApiRequest($url, $token, $postData = null)
     return json_decode($response, true);
 }
 
-$authToken = getAuthToken($hostname, getenv('ADMIN_USERNAME'), getenv('ADMIN_PASSWORD'));
+$authToken = getenv('BROKER_AUTH_TOKEN');
 
 function getServices($hostname, $token)
 {
-    return makeApiRequest('http://' . $hostname . '/sipmon/api/index.php?object=centreon_realtime_services&action=list&limit=100000&viewType=all', $token);
+    return makeApiRequest('https://' . $hostname . '/sipmon/api/index.php?object=centreon_realtime_services&action=list&limit=100000&viewType=all', $token);
 }
 
 $services = getServices($hostname, $authToken);
 function getHosts($hostname, $token, $services)
 {
-    $hosts = makeApiRequest('http://' . $hostname . '/sipmon/api/index.php?object=centreon_realtime_hosts&action=list&limit=30000&viewType=all', $token);
+    $hosts = makeApiRequest('https://' . $hostname . '/sipmon/api/index.php?object=centreon_realtime_hosts&action=list&limit=30000&viewType=all', $token);
     return array_map(function ($host) use ($services) {
         $host["services"] = array_values(array_filter($services, function ($service) use ($host) {
             return $service["host_id"] == $host["id"];
@@ -101,10 +114,10 @@ $hosts = getHosts($hostname, $authToken, $services);
 
 function getHostGroups($hostname, $token, $hosts)
 {
-    $hostGroups = makeApiRequest('http://' . $hostname . '/sipmon/api/index.php?action=action&object=centreon_clapi', $token, array('action' => 'show', 'object' => 'HG'));
+    $hostGroups = makeApiRequest('https://' . $hostname . '/sipmon/api/index.php?action=action&object=centreon_clapi', $token, array('action' => 'show', 'object' => 'HG'));
 
     return array_map(function ($group) use ($hostname, $token, $hosts) {
-        $groupMembers = makeApiRequest('http://' . $hostname . '/sipmon/api/index.php?action=action&object=centreon_clapi', $token, array(
+        $groupMembers = makeApiRequest('https://' . $hostname . '/sipmon/api/index.php?action=action&object=centreon_clapi', $token, array(
             'action' => 'getmember',
             'object' => 'HG',
             'values' => $group["name"]
@@ -126,10 +139,10 @@ function getHostGroups($hostname, $token, $hosts)
 
 function getServiceGroups($hostname, $token, $services)
 {
-    $serviceGroups = makeApiRequest('http://' . $hostname . '/sipmon/api/index.php?action=action&object=centreon_clapi', $token, array('action' => 'show', 'object' => 'SG'));
+    $serviceGroups = makeApiRequest('https://' . $hostname . '/sipmon/api/index.php?action=action&object=centreon_clapi', $token, array('action' => 'show', 'object' => 'SG'));
 
     return array_map(function ($group) use ($hostname, $token, $services) {
-        $groupServices = makeApiRequest('http://' . $hostname . '/sipmon/api/index.php?action=action&object=centreon_clapi', $token, array(
+        $groupServices = makeApiRequest('https://' . $hostname . '/sipmon/api/index.php?action=action&object=centreon_clapi', $token, array(
             'action' => 'getservice',
             'object' => 'SG',
             'values' => $group["name"]
@@ -156,4 +169,3 @@ $data = json_encode([
 ]);
 
 file_put_contents('/opt/sipmontopology/cron_data.json', $data);
-

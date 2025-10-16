@@ -1,10 +1,10 @@
 import React, { useEffect, useState, useRef } from "react";
 import { Handle, useStore, NodeToolbar } from "reactflow";
 import '@reactflow/node-resizer/dist/style.css';
-import '../nodes.css';
+import '../../assets/nodes.css';
 import Typography from '@mui/material/Typography';
 import States from "../utils/States.js";
-import { getIconName } from "./utills/index";
+import { getIconName } from "./utils/index";
 import utilFunc from "../utils/func.js";
 import { Paper } from "@mui/material";
 import Skeleton from '@mui/material/Skeleton';
@@ -54,6 +54,7 @@ const Service = ({ data, selected }) => {
     const [iconImage, setIconImage] = useState(data.appearance.iconSet === null ? ServiceIcon : data.appearance.iconSet);
     const [hoverd, setHoverd] = useState(false);
     const [invalidObject, setInvalidObject] = useState(false);
+    const [currentBeData, setCurrentBeData] = useState(null);
 
     const handleHover = () => {
         !data.labelData.enabled && setHoverd(true);
@@ -109,6 +110,16 @@ const Service = ({ data, selected }) => {
     }, [data]);
 
     useEffect(() => {
+        // Ignore soft state state_type = 0
+        // Only update on hard state changes state_type = 1
+        if (node.be_data) {
+            // Soft state
+            if (node.be_data.state_type === 0) {
+                delete node.be_data.state;
+                node.be_data.state = currentBeData ? currentBeData.state : node.be_data.state;
+            }
+        }
+        setCurrentBeData(node.be_data);
         updateBeData();
     }, [node]);
 
@@ -160,22 +171,22 @@ const Service = ({ data, selected }) => {
                             position: 'absolute',
                             bottom: '-22px',
                             opacity: invalidObject ? 0.3 : 1,
-                            minWidth: '90px',
                         }}>
                             {hoverd ?
                                 <Typography
                                     variant="body1"
                                     sx={{
-                                        textAlign: 'center',
-                                        lineHeight: '1.0',
-                                        fontSize: '6px',
-                                        color: '#fff',
+                                        textAlign: "center",
+                                        lineHeight: "1.0",
+                                        fontSize: "8px",
+                                        color: "#fff",
                                         background: labelStateColor,
-                                        width: 'fit-content',
-                                        marginLeft: 'auto',
-                                        marginRight: 'auto',
-                                        padding: '2px 3px',
-                                        borderRadius: '3px',
+                                        fontWeight: "bold",
+                                        marginLeft: "auto",
+                                        width: 'max-content',
+                                        marginRight: "auto",
+                                        padding: "2px 3px",
+                                        borderRadius: "3px",
                                     }}>
                                     {label}
                                 </Typography>
@@ -183,18 +194,14 @@ const Service = ({ data, selected }) => {
                                 <>
                                     {data.labelData.enabled ?
                                         <Typography
-                                            variant="body1"
+                                            variant="body2"
                                             sx={{
                                                 textAlign: 'center',
-                                                lineHeight: '1.0',
-                                                fontSize: '6px',
-                                                color: '#fff',
                                                 background: labelStateColor,
-                                                width: 'fit-content',
-                                                marginLeft: 'auto',
-                                                marginRight: 'auto',
-                                                padding: '2px 3px',
                                                 borderRadius: '3px',
+                                                width: 'max-content',
+                                                fontSize: '0.4rem',
+                                                padding: '0px 3px',
                                             }}>
                                             {data.labelData.custom ? data.labelData.value : (data.general.service_description ?? node.type)}
                                         </Typography>

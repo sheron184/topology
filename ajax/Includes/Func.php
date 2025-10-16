@@ -393,7 +393,14 @@ class Func
         $result = $model->getMetrics($service_id);
         $payload = array_map(function ($metric) {
             $state = 0;
-
+            // Determine the state of the metric
+            if ($metric["crit"] <= $metric["current_value"]) {
+                $state = 2; // Critical
+            } elseif ($metric["warn"] <= $metric["current_value"]) {
+                $state = 1; // Warning
+            } else {
+                $state = 0; // OK
+            }
             $metric["state"] = $state;
             $metric["last_state_check"] = time();
 
@@ -415,6 +422,15 @@ class Func
 
         $state = 0;
 
+        // Determine the state of the metric
+        if ($metric["crit"] <= $metric["current_value"]) {
+            $state = 2; // Critical
+        } elseif ($metric["warn"] <= $metric["current_value"]) {
+            $state = 1; // Warning
+        } else {
+            $state = 0; // OK
+        }
+
         $metric["state"] = $state;
         $metric["last_state_check"] = time();
         $metric["service_id"] = $index_data["service_id"];
@@ -433,6 +449,14 @@ class Func
             $m = $model->find(['metric_id', $metric_id])->map(fn($m) => $m->toArray())[0];
             $index_data = $indexModel->find(['id', $m['index_id']])->map(fn($m) => $m->toArray())[0];
             $state = 0;
+            // Determine the state of the metric
+            if ($metric["crit"] <= $metric["current_value"]) {
+                $state = 2; // Critical
+            } elseif ($metric["warn"] <= $metric["current_value"]) {
+                $state = 1; // Warning
+            } else {
+                $state = 0; // OK
+            }
             $m["state"] = $state;
             $m["last_state_check"] = time();
 

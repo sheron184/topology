@@ -1,10 +1,10 @@
 import React, { useEffect, useState, useRef } from "react";
 import { Handle, useStore, NodeToolbar } from "reactflow";
 import '@reactflow/node-resizer/dist/style.css';
-import '../nodes.css';
+import '../../assets/nodes.css';
 import Typography from '@mui/material/Typography';
 import States from "../utils/States.js";
-import { getIconName } from "./utills/index";
+import { getIconName } from "./utils/index";
 import utilFunc from "../utils/func.js";
 import { Paper } from "@mui/material";
 import BusinessIcon from '@mui/icons-material/Business';
@@ -127,24 +127,24 @@ const HostGroup = ({ data, selected }) => {
 
                     <div style={{
                         position: 'absolute',
-                        bottom: '-22px',
-                        minWidth: '90px',
+                        bottom: '-12px',
                         opacity: invalidObject ? 0.3 : 1,
                     }}>
                         {hoverd ?
                             <Typography
                                 variant="body1"
                                 sx={{
-                                    textAlign: 'center',
-                                    lineHeight: '1.0',
-                                    fontSize: '6px',
-                                    color: '#fff',
+                                    textAlign: "center",
+                                    lineHeight: "1.0",
+                                    fontSize: "8px",
+                                    color: "#fff",
                                     background: labelStateColor,
-                                    width: 'fit-content',
-                                    marginLeft: 'auto',
-                                    marginRight: 'auto',
-                                    padding: '2px 3px',
-                                    borderRadius: '3px',
+                                    width: "fit-content",
+                                    fontWeight: "bold",
+                                    marginLeft: "auto",
+                                    marginRight: "auto",
+                                    padding: "2px 3px",
+                                    borderRadius: "3px",
                                 }}>
                                 {label}
                             </Typography>
@@ -152,18 +152,14 @@ const HostGroup = ({ data, selected }) => {
                             <>
                                 {data.labelData.enabled ?
                                     <Typography
-                                        variant="body1"
+                                        variant="body2"
                                         sx={{
                                             textAlign: 'center',
-                                            lineHeight: '1.0',
-                                            fontSize: '6px',
-                                            color: '#fff',
                                             background: labelStateColor,
-                                            width: 'fit-content',
-                                            marginLeft: 'auto',
-                                            marginRight: 'auto',
-                                            padding: '2px 3px',
                                             borderRadius: '3px',
+                                            fontSize: '0.4rem',
+                                            width: 'max-content',
+                                            padding: '0px 3px',
                                         }}>
                                         {data.labelData.custom ? data.labelData.value : (data.general.group_name ?? node.type)}
                                     </Typography>

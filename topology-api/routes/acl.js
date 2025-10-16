@@ -30,6 +30,7 @@ router.post('/is_admin', async (req, res) => {
 });
 
 router.get('/user', async (req, res) => {
+    console.log("Fetching user details");
     const session_id = getSessionId(req);
     const aclUser = await aclFunc.aclUser(session_id);
     if (aclUser === "ACCESS_DENIED") {

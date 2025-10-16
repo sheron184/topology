@@ -6,6 +6,7 @@ const mapsFolderPath = path.join(__dirname + '../../../../../maps');
 const { acl } = require('../../../../axios.js');
 const logger = require('../../../../logger.js');
 const mapsFunc = require('../../../maps.js');
+const cacheService = require('../../../../services/cache-service.js');
 
 /**
  * ======= API FUNCTIONS =======
@@ -54,23 +55,22 @@ const apiFunctions = {
         // Getting the state of each node
         // objects - nodes or edges that need to fetch state
         // apiFunction - the function to fetch the state each type of node can have different function
-
-	const getObjectState = async (objects, apiFunction) => {
-    if (objects.length > 0) {
-        try {
-            const data = await apiFunction(objects, all_hosts, all_services, session_id, ignore_state);
-            console.log(data ? 'data' : 'undefined', apiFunction);
-            data.forEach((item) => {
-                const collection = item.object === "nodes" ? nodes : edges;
-                collection[item.index - 1].be_data = item.be_data ?? null;
-                collection[item.index - 1].other_be_data = item.other_be_data;
-            });
-        } catch (err) {
-            console.error("Error fetching object state:", err);
-        }
-    }
-};	
-
+        const getObjectState = async (objects, apiFunction) => {
+            if (objects.length > 0) {
+                // Fetching states as be_data
+                const data = await apiFunction(objects, all_hosts, all_services, session_id, ignore_state).catch((err) => {
+                    logger.error(`Error fetching object state: ${err}`);
+                });
+                // Each object in data array comes as be_data object 
+                // here nodes and edges are updated with each be_data
+                // We use processed_data to fetch data
+                data.forEach((item) => {
+                    const collection = item.object === "nodes" ? nodes : edges;
+                    collection[item.index - 1].be_data = item.be_data ?? null;
+                    collection[item.index - 1].other_be_data = item.other_be_data;
+                });
+            }
+        };
         // Parerally fetching all objects
         await Promise.all([
             getObjectState([...processed_data.nodes.host, ...processed_data.edges.host], this.apiFunctions.findHost),
@@ -315,14 +315,13 @@ const apiFunctions = {
                         metrics: metric
                     }
                 });
-		//console.log(resp.data)
                 return resp.data.map((metric) => {
                     const service = all_services.find(service => service.service_id === metric.service_id) ?? null;
                     metric['be_data']['state'] = service ? service.state : 0;
                     return metric;
                 });
             }
-    
+
             const resp = await acl.post('/', {
                 session_id,
                 action: "findMetric",
@@ -333,10 +332,10 @@ const apiFunctions = {
             const service = all_services.find(service => service.service_id === resp.data.service_id) ?? null;
             resp.data['be_data']['state'] = service ? service.state : 0;
             return resp.data;
-        }catch(e) {
+        } catch (e) {
             console.log(e);
         }
-        
+
     },
     findHost: async (host, hosts, all_services, session_id, ignore_state) => {
         /**
@@ -363,7 +362,7 @@ const apiFunctions = {
                     }
 
                     const servicesOfHost = be_data.services;
-                    const summaryState = this.apiFunctions.getHostSummaryState(servicesOfHost, be_data);
+                    const summaryState = this.apiFunctions.getHostSummaryState(servicesOfHost, be_data, ignore_state);
                     // Binding data to node.be_Data prop
                     host.be_data = be_data;
                     // Sync services
@@ -503,7 +502,7 @@ const apiFunctions = {
                         return item;
                     }
 
-                    const be_data = await stateOfHostGroup(item, all_host_groups);
+                    const be_data = await stateOfHostGroup(item, all_host_groups, ignore_state);
 
                     return {
                         ...item,
@@ -514,7 +513,7 @@ const apiFunctions = {
                 return result;
 
             } else {
-                const hostgroup = await stateOfHostGroup(group, all_host_groups);
+                const hostgroup = await stateOfHostGroup(group, all_host_groups, ignore_state);
                 return hostgroup;
             }
 
@@ -534,7 +533,7 @@ const apiFunctions = {
                         return group;
                     }
 
-                    const be_data = await stateOfServiceGroup(group.group_name, all_service_groups);
+                    const be_data = await stateOfServiceGroup(group.group_name, all_service_groups, ignore_state);
 
                     return {
                         ...group,
@@ -726,7 +725,7 @@ const apiFunctions = {
                 items: []
             }
         }
-        //console.log(processed_data)
+
         processed_data.service_id_list.forEach((id) => {
             const service = all_services.filter((s) => s.service_id === id)[0];
             if (service) {
@@ -778,20 +777,10 @@ const apiFunctions = {
         return result = await Promise.all(map_nodes.map(async (map_node) => {
             if (map_node.map_name) {
                 // Read map
-                let map = this.apiFunctions.readMap(map_node.map_name);
-                if (map) {
-                    map = map.map;
-                }
-                let be_data = null;
-                let pr_data = map.processed_data;
+                // const map = this.apiFunctions.readMap(map_node.map_name).map;
+                const map = cacheService.getTopology(map_node.map_id).map;
                 // Get state of the map
-                if (map) {
-                    if(!map.processed_data){
-                      pr_data = await mapsFunc.processData(map.nodes, map.edges);
-                    }
-                    console.log(map.title, !map.processed_data ? 'no processed_data' : 'found pr data')
-                    be_data = await this.apiFunctions.getMapStateSoft(pr_data, map.ignore_state);
-                }
+                const be_data = await this.apiFunctions.getMapStateSoft(map.processed_data, map.ignore_state);
                 return {
                     ...map_node,
                     be_data: be_data ?? null
@@ -800,8 +789,8 @@ const apiFunctions = {
                 return map_node;
             }
         }));
-    },    
-    getHostSummaryState: (services_of_host, be_data) => {
+    },
+    getHostSummaryState: (services_of_host, be_data, ignore_state) => {
         if (!be_data) {
             return {
                 summary_output: '',
@@ -821,12 +810,18 @@ const apiFunctions = {
         services_of_host.forEach((service) => {
             if (service) {
                 let state = service.state;
+                if (ignore_state) {
+                    if (ignore_state.service.includes(state)) {
+                        state = 0;
+                    }
+                }
                 if (service.acknowledged === 1) {
                     state = 0;
                 }
                 states[state] = states[state] + 1;
             }
         });
+
         if (states["2"] > 0) {
             summary_state = "2";
         } else if (states["1"] > 0) {
@@ -931,7 +926,7 @@ const apiFunctions = {
             console.error('Error in API calls:', error);
         }
     },
-    hostGroupSummary: (hosts_of_group) => {
+    hostGroupSummary: (hosts_of_group, ignore_state) => {
         let total_state = "0";
 
         const state_desc = {
@@ -946,6 +941,11 @@ const apiFunctions = {
             // Only if the host is valid
             if (item) {
                 let state = item.state;
+                if (ignore_state) {
+                    if (ignore_state.host.includes(state)) {
+                        state = 0;
+                    }
+                }
                 if (item.acknowledged === 1) {
                     state = 0;
                 }
@@ -1030,16 +1030,19 @@ async function updateProcessedData(nodes, edges, mapname) {
 }
 
 // Calculate the state of a HostGroup
-async function stateOfHostGroup(group, all_host_groups) {
+async function stateOfHostGroup(group, all_host_groups, ignore_state) {
     const hostGroupBeData = all_host_groups.filter((hg) => hg.id == group.group_id)[0];
     if (hostGroupBeData) {
-        return apiFunctions.hostGroupSummary(hostGroupBeData.hosts);
+        if (!hostGroupBeData.hosts) {
+            // console.log('Calculating state for host group:', hostGroupBeData);
+        }
+        return apiFunctions.hostGroupSummary(hostGroupBeData.hosts, ignore_state);
     }
     return null;
 }
 
 // Calculate the state of a ServiceGroup
-async function stateOfServiceGroup(group, all_service_groups) {
+async function stateOfServiceGroup(group, all_service_groups, ignore_state) {
     const sg = all_service_groups.filter((sg) => sg.name == group)[0];
     if (!sg) {
         return null;
@@ -1059,6 +1062,11 @@ async function stateOfServiceGroup(group, all_service_groups) {
     services_of_group.forEach(async (item) => {
         if (item) {
             let state = item.state;
+            if (ignore_state) {
+                if (ignore_state.service.includes(state)) {
+                    state = 0;
+                }
+            }
             if (item.acknowledged === 1) {
                 state = 0;
             }

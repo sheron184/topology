@@ -6,8 +6,8 @@ import { useState, useRef, useEffect } from 'react';
 import Typography from '@mui/material/Typography';
 import utilFunc from '../utils/func';
 import _ from 'lodash';
-import { axiosExpress } from '../api.js';
-import { getIconName } from "./utills/index";
+import { axiosExpress } from '../utils/api.js';
+import { getIconName } from "./utils/index";
 
 let api_url = utilFunc.getIconUrl();
 

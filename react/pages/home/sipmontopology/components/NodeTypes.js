@@ -1,6 +1,8 @@
 import React, { memo } from "react";
-import '@reactflow/node-resizer/dist/style.css';
-import './nodes.css';
+import "@reactflow/node-resizer/dist/style.css";
+import "../assets/nodes.css";
+
+import WrapperComponent from "./WrapperComponent";
 
 // Nodes
 import ImageNode from "./Nodes/ImageNode";
@@ -18,28 +20,40 @@ import IconNode from "./Nodes/IconNode";
 import Map from "./Nodes/Map";
 import MetricTable from "./Nodes/MetricTable";
 import GeoMap from "./Nodes/GeoMap";
-
+import MetricGraph from "./Nodes/MetricGraph";
 // Links
 import LinkMover from "./Nodes/links/LinkMover";
 
+// Helper to wrap with WrapperComponent and memoize
+const withWrapper = (Component) =>
+  memo((props) => {
+    const rotation = props.data?.rotation;
+    return (
+      <WrapperComponent id={props.id} rotatedeg={rotation}>
+        <Component {...props} />
+      </WrapperComponent>
+    );
+  });
+
 const nodeTypes = {
-    host: memo(Host),
-    service: memo(Service),
-    hostgroup: memo(HostGroup),
-    servicegroup: memo(ServiceGroup),
-    icon: memo(IconNode),
-    circle: memo(Circle),
-    rectangle: memo(Rectangle),
-    triangle: memo(Triangle),
-    label: memo(TextLabel),
-    loader: LoaderNode,
-    media: ImageNode,
-    uplink: LinkMover,
-    updownlink: LinkMover,
-    metric: Metric,
-    map: Map,
-    metrictable: MetricTable,
-    geomap: GeoMap
-}
+  host: withWrapper(Host),
+  service: withWrapper(Service),
+  hostgroup: withWrapper(HostGroup),
+  servicegroup: withWrapper(ServiceGroup),
+  icon: withWrapper(IconNode),
+  circle: withWrapper(Circle),
+  rectangle: withWrapper(Rectangle),
+  triangle: withWrapper(Triangle),
+  label: withWrapper(TextLabel),
+  loader: LoaderNode,
+  media: ImageNode,
+  uplink: LinkMover,
+  updownlink: LinkMover,
+  metric: Metric,
+  map: Map,
+  metrictable: MetricTable,
+  geomap: GeoMap,
+  metricsgraph: MetricGraph,
+};
 
 export default nodeTypes;

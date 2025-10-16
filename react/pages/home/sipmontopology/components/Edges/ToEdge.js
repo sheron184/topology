@@ -11,7 +11,7 @@ import Paper from "@mui/material/Paper";
 
 import { getEdgeParams } from "./utils.js";
 import utilFunc from "../utils/func.js";
-import States from "../States.js";
+import States from "../utils/States.js";
 
 const LabelColors = {
   0: "#61B615",
@@ -162,15 +162,15 @@ function ToEdge({ id, source, target, markerEnd, style, data }) {
       updatedCords = [
         [
           calculateCords[0][0] +
-            parseInt(edg.data.appearance.interfaceLabelPos.inx),
+          parseInt(edg.data.appearance.interfaceLabelPos.inx),
           calculateCords[0][1] +
-            parseInt(edg.data.appearance.interfaceLabelPos.iny),
+          parseInt(edg.data.appearance.interfaceLabelPos.iny),
         ],
         [
           calculateCords[1][0] +
-            parseInt(edg.data.appearance.interfaceLabelPos.outx),
+          parseInt(edg.data.appearance.interfaceLabelPos.outx),
           calculateCords[1][1] +
-            parseInt(edg.data.appearance.interfaceLabelPos.outy),
+          parseInt(edg.data.appearance.interfaceLabelPos.outy),
         ],
       ];
     }
@@ -271,12 +271,11 @@ function ToEdge({ id, source, target, markerEnd, style, data }) {
             label={
               displayOnlyTrafficPercentage
                 ? `${trafficData.trafficInPercentage}%`
-                : `${trafficData.trafficIn} ${
-                    trafficData.trafficInPercentage &&
-                    edg.data.appearance.displayInOutTrafficPrecentage
-                      ? "| " + trafficData.trafficInPercentage + "%"
-                      : ""
-                  }`
+                : `${trafficData.trafficIn} ${trafficData.trafficInPercentage &&
+                  edg.data.appearance.displayInOutTrafficPrecentage
+                  ? "| " + trafficData.trafficInPercentage + "%"
+                  : ""
+                }`
             }
             labelStyle={{
               fill: "black",

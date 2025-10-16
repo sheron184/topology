@@ -10,11 +10,16 @@ const templatesPath = path.join(__dirname, "../templates");
 router.get('/all_templates', async (req, res) => {
     const files = await readDirAsync("templates");
     const filePaths = files.map(file => path.join(templatesPath, file));
-    const classInstances = filePaths.map((path) => {
-        const module = require(path);
-        const classInstance = new module();
-        return classInstance;
-    });
+
+    const classInstances = await Promise.all(
+        filePaths.map(async (filePath) => {
+            const module = require(filePath);
+            const classInstance = new module();
+            await classInstance.setFields();
+            return classInstance;
+        })
+    );
+
     res.json(classInstances);
 });
 
